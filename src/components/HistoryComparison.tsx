@@ -42,7 +42,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
         <button
           type="button"
           onClick={onStartNewTest}
-          className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs tracking-wide transition cursor-pointer"
+          className="btn-accent px-6 py-3 rounded-xl font-semibold text-xs tracking-wide transition cursor-pointer"
         >
           Iniciar Avaliação de 20 Cenários
         </button>
@@ -53,24 +53,24 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8 space-y-8">
       {/* Header */}
-      <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+      <div className="glass rv p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-2">
+          <div className="flex items-center gap-2 text-xs text-[var(--a1)] font-medium mb-2">
             <History className="w-3.5 h-3.5" />
             <span>Histórico de Avaliações</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-[var(--fg)]">
             Evolução Comportamental e Comparações
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-            Compare como seu perfil se adaptou após mudanças de empresa, transição para liderança ou novos desafios.
+          <p className="text-xs text-[var(--muted)] mt-1">
+            Compare como seu perfil se adaptou ao longo dos seus estudos e da sua transição para tecnologia.
           </p>
         </div>
 
         <button
           type="button"
           onClick={onStartNewTest}
-          className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+          className="btn-accent px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap"
         >
           Novo Teste
         </button>
@@ -78,7 +78,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
 
       {/* Comparison Workspace */}
       {records.length >= 2 && recordA && recordB && (
-        <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-6 shadow-2xs">
+        <div className="glass rv p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
@@ -170,7 +170,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
       )}
 
       {/* Saved Records Table */}
-      <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
+      <div className="glass rv p-6">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4 tabular-nums">
           Todas as Avaliações Salvas ({records.length})
         </h3>

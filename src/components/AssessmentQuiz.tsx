@@ -145,22 +145,25 @@ export const AssessmentQuiz: React.FC<AssessmentQuizProps> = ({
           aria-valuemin={1}
           aria-valuemax={activeQuestions.length}
           aria-valuenow={currentIndex + 1}
-          className="w-full h-2 bg-slate-200 dark:bg-slate-800/80 rounded-full overflow-hidden border border-slate-300/60 dark:border-slate-700/50"
+          className="w-full h-2 bg-black/5 dark:bg-white/10 rounded-full overflow-hidden border border-[var(--line)]"
         >
           <div
-            className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300 ease-out"
-            style={{ width: `${((currentIndex + 1) / activeQuestions.length) * 100}%` }}
+            className="h-full transition-all duration-300 ease-out"
+            style={{
+              width: `${((currentIndex + 1) / activeQuestions.length) * 100}%`,
+              background: 'linear-gradient(90deg, var(--a1), var(--a2))',
+            }}
           />
         </div>
       </div>
 
       {/* Question Card */}
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xs relative overflow-hidden">
+      <div className="glass p-6 sm:p-8 relative overflow-hidden">
         <div className="flex items-start gap-4 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-900 dark:text-slate-200 flex items-center justify-center font-mono font-semibold text-base shrink-0 tabular-nums">
+          <div className="w-10 h-10 rounded-xl bg-white/60 dark:bg-white/5 border border-[var(--line)] text-[var(--fg)] flex items-center justify-center mono font-semibold text-base shrink-0 tabular-nums">
             {currentQuestion.id}
           </div>
-          <h2 className="text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white leading-relaxed">
+          <h2 className="text-lg sm:text-2xl font-semibold text-[var(--fg)] leading-snug">
             {currentQuestion.prompt}
           </h2>
         </div>

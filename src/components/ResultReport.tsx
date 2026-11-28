@@ -4,6 +4,7 @@ import { PROFILES, DUAL_PROFILES } from '../data/discData';
 import { ENTRY_TECH_AREAS, PREVIOUS_BACKGROUNDS } from '../data/transitionData';
 import { RadarChart } from './RadarChart';
 import { TransitionToolkit } from './TransitionToolkit';
+import { burst } from '../utils/visualFx';
 
 const SocialShareModal = lazy(() =>
   import('./SocialShareModal').then((m) => ({ default: m.SocialShareModal }))
@@ -165,12 +166,12 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8 space-y-8">
       {/* Top Action Bar */}
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs no-print">
+      <div className="glass p-4 flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onRestart}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/60 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-[var(--line)] transition cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             Refazer Teste
@@ -181,7 +182,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
           <button
             type="button"
             onClick={handleDownloadReport}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600/30 shadow-2xs transition cursor-pointer whitespace-nowrap"
+            className="btn-accent flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap"
             title="Exportar relatório formatado em PDF (A4)"
             aria-label="Baixar Relatório em PDF"
           >
@@ -256,11 +257,11 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         </div>
 
         {/* 1. Resumo do Perfil */}
-        <div className="print-card relative bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 overflow-hidden shadow-2xs">
+        <div className="print-card glass rv relative p-6 sm:p-8 overflow-hidden">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-mono font-semibold" style={{ color: profile.color }}>
+                <span className="mono font-semibold" style={{ color: `var(--${dominant})` }}>
                   Perfil Dominante {dominant}
                 </span>
 
@@ -296,22 +297,33 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             </div>
 
             {/* Dominant Letter Badge */}
-            <div className="shrink-0 flex flex-col items-center justify-center p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={(e) => {
+                const resolved =
+                  getComputedStyle(document.documentElement)
+                    .getPropertyValue(`--${dominant}`)
+                    .trim() || profile.color;
+                burst(resolved, { x: e.clientX, y: e.clientY });
+              }}
+              title="Clique para celebrar seu perfil dominante"
+              className="tilt shrink-0 flex flex-col items-center justify-center p-5 rounded-2xl bg-white/60 dark:bg-white/[0.04] border border-[var(--line)] cursor-pointer"
+            >
               <div
-                className="w-20 h-20 rounded-xl flex items-center justify-center font-mono font-semibold text-5xl border"
+                className="w-20 h-20 rounded-xl flex items-center justify-center mono font-semibold text-5xl border"
                 style={{
-                  backgroundColor: `${profile.color}12`,
-                  color: profile.color,
-                  borderColor: `${profile.color}35`,
+                  backgroundColor: `color-mix(in srgb, var(--${dominant}) 14%, transparent)`,
+                  color: `var(--${dominant})`,
+                  borderColor: `color-mix(in srgb, var(--${dominant}) 38%, transparent)`,
                 }}
               >
                 {dominant}
               </div>
-              <div className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-2.5 tabular-nums">
+              <div className="text-xs mono text-[var(--muted)] mt-2.5 tabular-nums">
                 Score Principal:{' '}
-                <strong className="font-semibold text-slate-900 dark:text-white">{pct[dominant]}%</strong>
+                <strong className="font-semibold text-[var(--fg)]">{pct[dominant]}%</strong>
               </div>
-            </div>
+            </button>
           </div>
 
           {/* Dual Blend Sub-Card */}
@@ -336,12 +348,12 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         </div>
 
         {/* 2. Mapeamento Comportamental (Radar & Distribuição) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start rv">
           {/* Radar Chart Column */}
-          <div className="print-card lg:col-span-6 bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center shadow-2xs">
+          <div className="print-card glass lg:col-span-6 p-6 flex flex-col items-center justify-center">
             <div className="w-full flex items-center justify-between gap-2 mb-1.5">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <h3 className="text-sm font-semibold text-[var(--fg)] flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[var(--a1)]" />
                 Gráfico de Radar DISC
               </h3>
             </div>
@@ -372,47 +384,53 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               return (
                 <div
                   key={letter}
-                  className={`print-card p-4 rounded-xl border transition-all ${
+                  className="print-card glass p-4 transition-all"
+                  style={
                     isDom
-                      ? 'bg-white dark:bg-slate-900 border-indigo-300 dark:border-indigo-500/40 shadow-2xs'
-                      : 'bg-white/80 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-800'
-                  }`}
+                      ? {
+                          borderColor: `color-mix(in srgb, var(--${letter}) 48%, transparent)`,
+                        }
+                      : undefined
+                  }
                 >
                   <div className="flex items-center justify-between text-xs mb-2">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
-                        className="w-6 h-6 rounded-md flex items-center justify-center font-mono font-semibold text-xs"
-                        style={{ backgroundColor: `${p.color}15`, color: p.color }}
+                        className="w-6 h-6 rounded-md flex items-center justify-center mono font-semibold text-xs"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, var(--${letter}) 16%, transparent)`,
+                          color: `var(--${letter})`,
+                        }}
                       >
                         {letter}
                       </span>
-                      <span className="font-semibold text-slate-900 dark:text-white">{p.title}</span>
+                      <span className="font-semibold text-[var(--fg)]">{p.title}</span>
                       {isDom && (
-                        <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
+                        <span className="text-[11px] font-medium" style={{ color: `var(--${letter})` }}>
                           · Dominante
                         </span>
                       )}
                     </div>
 
-                    <div className="font-mono tabular-nums">
-                      <span className="font-semibold text-base" style={{ color: p.color }}>
+                    <div className="mono tabular-nums">
+                      <span className="font-semibold text-base" style={{ color: `var(--${letter})` }}>
                         {score}%
                       </span>
                     </div>
                   </div>
 
                   {/* Factor Progress Bar */}
-                  <div className="relative w-full h-2.5 bg-slate-100 dark:bg-slate-950 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800">
+                  <div className="relative w-full h-2.5 bg-slate-900/5 dark:bg-white/10 rounded-full overflow-hidden border border-[var(--line)]">
                     <div
                       className="h-full rounded-full transition-all duration-500 ease-out"
                       style={{
                         width: `${score}%`,
-                        backgroundColor: p.color,
+                        backgroundColor: `var(--${letter})`,
                       }}
                     />
                   </div>
 
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                  <div className="text-[11px] text-[var(--muted)] mt-2">
                     {p.tagline}
                   </div>
                 </div>
@@ -422,7 +440,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         </div>
 
         {/* 3. Portas de Entrada Recomendadas para Você */}
-        <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xs">
+        <div className="glass rv p-6 sm:p-8 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
             <div>
               <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white flex items-center gap-2">
@@ -733,7 +751,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               <button
                 type="button"
                 onClick={onOpenTransitionGuide}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0"
+                className="btn-accent inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Map className="w-4 h-4" />
                 Explorar Áreas de TI
@@ -752,7 +770,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         />
 
         {/* 5. Diagnóstico Comportamental: Pontos Fortes, Atenção & Evolução */}
-        <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-7 shadow-2xs">
+        <div className="glass rv p-6 sm:p-8 space-y-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-4">
             <div>
               <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white flex items-center gap-2">
@@ -851,22 +869,22 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         />
 
         {/* 7. Share Banner */}
-        <div className="bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-500/30 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 no-print">
+        <div className="glass rv p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 no-print" style={{ borderColor: 'rgba(var(--pc), 0.32)' }}>
           <div className="space-y-1.5 text-center sm:text-left">
-            <div className="text-xs font-mono text-indigo-700 dark:text-indigo-300 font-semibold">
+            <div className="text-xs mono text-[var(--a1)] font-semibold">
               Compartilhe seu Resultado
             </div>
-            <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-base sm:text-lg font-semibold text-[var(--fg)]">
               Gere seu Card Social, Resumo em Texto ou Link Único
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            <p className="text-xs text-[var(--muted)] max-w-xl leading-relaxed">
               Destaque seu estilo dominante ({dominant} — {profile.title}), sua distribuição comportamental DISC e sua área de entrada recomendada no LinkedIn, X ou WhatsApp.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setIsShareModalOpen(true)}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-2xs flex items-center gap-2 shrink-0 transition cursor-pointer"
+            className="btn-accent px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 shrink-0 transition cursor-pointer"
           >
             <Share2 className="w-4 h-4" />
             Gerar Card & Compartilhar

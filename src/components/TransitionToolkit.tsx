@@ -147,7 +147,7 @@ export const TransitionToolkit: React.FC<TransitionToolkitProps> = ({
   return (
     <div className="space-y-8">
       {/* A. Guia de Currículo e LinkedIn na Transição */}
-      <section className="print-card bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xs">
+      <section className="print-card glass rv p-6 sm:p-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
           <div>
             <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white flex items-center gap-2">
@@ -286,7 +286,7 @@ export const TransitionToolkit: React.FC<TransitionToolkitProps> = ({
       </section>
 
       {/* B. Checklist de Prontidão para a 1ª Vaga */}
-      <section className="print-card bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xs">
+      <section className="print-card glass rv p-6 sm:p-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
           <div>
             <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
@@ -372,7 +372,7 @@ export const TransitionToolkit: React.FC<TransitionToolkitProps> = ({
       </section>
 
       {/* C. Glossário Rápido de Termos de TI (sem jargão) */}
-      <section className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-2xs no-print">
+      <section className="glass rv p-6 no-print">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" aria-hidden="true" />

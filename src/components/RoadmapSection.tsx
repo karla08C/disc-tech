@@ -139,7 +139,7 @@ export const RoadmapSection: React.FC<RoadmapSectionProps> = ({
   return (
     <div
       id="result-roadmap"
-      className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 scroll-mt-20 shadow-2xs"
+      className="glass rv p-6 sm:p-8 space-y-6 scroll-mt-20"
     >
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
@@ -314,7 +314,7 @@ export const RoadmapSection: React.FC<RoadmapSectionProps> = ({
               href={activeTrack.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white transition whitespace-nowrap"
+              className="btn-accent inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition whitespace-nowrap"
             >
               <span>Abrir trilha no roadmap.sh</span>
               <ExternalLink className="w-3.5 h-3.5" />

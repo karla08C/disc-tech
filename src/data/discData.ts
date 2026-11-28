@@ -232,7 +232,7 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
       "Paciência com o tempo colaborativo de amadurecimento de ideias no time",
       "Aprender a delegar a condução das soluções sem centralizar cada detalhe"
     ],
-    color: "#ef4444",
+    color: "#f0414a",
     accentColor: "from-rose-500 to-red-600",
     badgeBg: "bg-red-500/10 text-red-400 border-red-500/30",
     iconName: "Zap"
@@ -265,7 +265,7 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
       "Gerenciar expectativas com base em métricas reais, evitando promessas precipitadas",
       "Cultivar disciplina em momentos de estudo e execução individual silenciosa"
     ],
-    color: "#f59e0b",
+    color: "#e8a500",
     accentColor: "from-amber-400 to-orange-500",
     badgeBg: "bg-amber-500/10 text-amber-400 border-amber-500/30",
     iconName: "MessageSquare"
@@ -298,7 +298,7 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
       "Dar mais visibilidade às próprias conquistas e ao impacto gerado no time",
       "Desenvolver conforto para decidir mesmo quando ainda existem incertezas"
     ],
-    color: "#10b981",
+    color: "#12b886",
     accentColor: "from-emerald-400 to-teal-500",
     badgeBg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
     iconName: "ShieldCheck"
@@ -331,7 +331,7 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
       "Aprimorar o tom ao dar feedbacks técnicos para incentivar quem está começando",
       "Investir em comunicação interpessoal para influenciar decisões além dos dados técnicos"
     ],
-    color: "#06b6d4",
+    color: "#2f80ed",
     accentColor: "from-cyan-400 to-blue-500",
     badgeBg: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
     iconName: "Cpu"

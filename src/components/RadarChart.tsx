@@ -55,7 +55,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
         name: 'Dominância',
         letter: 'D',
         angle: -Math.PI / 2,
-        color: '#e11d48',
+        color: 'var(--D)',
         techRoleExplanation: 'Autonomia para destravar problemas, priorizar entregas e tomar decisões com rapidez.',
         userScore: pct.D || 0,
       },
@@ -64,7 +64,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
         name: 'Influência',
         letter: 'I',
         angle: 0,
-        color: '#d97706',
+        color: 'var(--I)',
         techRoleExplanation: 'Comunicação colaborativa, facilidade para articular ideias com o time e engajar pessoas.',
         userScore: pct.I || 0,
       },
@@ -73,7 +73,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
         name: 'Estabilidade',
         letter: 'S',
         angle: Math.PI / 2,
-        color: '#059669',
+        color: 'var(--S)',
         techRoleExplanation: 'Consistência de ritmo, previsibilidade na rotina e calma para sustentar projetos contínuos.',
         userScore: pct.S || 0,
       },
@@ -82,7 +82,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
         name: 'Conformidade',
         letter: 'C',
         angle: Math.PI,
-        color: '#0284c7',
+        color: 'var(--C)',
         techRoleExplanation: 'Rigor analítico, atenção a detalhes, qualidade técnica e organização de critérios.',
         userScore: pct.C || 0,
       },
@@ -130,8 +130,8 @@ export const RadarChart: React.FC<RadarChartProps> = ({
         >
           <defs>
             <linearGradient id="userRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.24" />
-              <stop offset="100%" stopColor="#0284c7" stopOpacity="0.12" />
+              <stop offset="0%" stopColor="var(--a1)" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="var(--a2)" stopOpacity="0.14" />
             </linearGradient>
           </defs>
 
@@ -190,7 +190,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
           <path
             d={userPath}
             fill="url(#userRadarGrad)"
-            stroke="#4f46e5"
+            stroke="var(--a1)"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
@@ -334,13 +334,13 @@ export const RadarChart: React.FC<RadarChartProps> = ({
       )}
 
       {/* Clean Legend */}
-      <div className="w-full mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-center gap-3 text-xs text-slate-600 dark:text-slate-300 select-none">
+      <div className="w-full mt-3 pt-3 border-t border-[var(--line)] flex items-center justify-center gap-3 text-xs text-[var(--muted)] select-none">
         <div className="flex items-center gap-2">
-          <span className="w-3.5 h-2 rounded-xs bg-indigo-600/80 inline-block border border-indigo-500" />
-          <span className="font-medium text-slate-900 dark:text-white">Seu Perfil DISC</span>
+          <span className="w-3.5 h-2 rounded-xs inline-block" style={{ background: 'linear-gradient(135deg, var(--a1), var(--a2))' }} />
+          <span className="font-medium text-[var(--fg)]">Seu Perfil DISC</span>
         </div>
-        <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
-        <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+        <span className="opacity-40" aria-hidden="true">·</span>
+        <span className="text-[11px] mono tabular-nums text-[var(--muted)]">
           Escala 0–{scaleMax}%
         </span>
       </div>
