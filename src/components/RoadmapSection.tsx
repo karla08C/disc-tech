@@ -6,13 +6,14 @@ import {
   getRoadmapsForResultAreas,
   getDesignRoadmaps,
 } from '../data/roadmapData';
+import { PROFILES } from '../data/discData';
 import {
   Route,
   Palette,
   ExternalLink,
   CheckSquare,
   Square,
-  Compass,
+  Map,
   RotateCcw,
 } from 'lucide-react';
 
@@ -176,7 +177,7 @@ export const RoadmapSection: React.FC<RoadmapSectionProps> = ({
               <>
                 Explore as trilhas oficiais de Design do{' '}
                 <strong className="font-semibold text-slate-900 dark:text-white">roadmap.sh/roadmaps?g=Design</strong>{' '}
-                (UX Design, Product Design e Design System) adaptadas ao seu perfil DISC.
+                (UX Design, Product Design e Design System) adaptadas ao seu perfil comportamental.
               </>
             )}
           </p>
@@ -199,7 +200,7 @@ export const RoadmapSection: React.FC<RoadmapSectionProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <Map className="w-3.5 h-3.5" aria-hidden="true" />
               Áreas do meu Resultado
             </button>
             <button
@@ -289,7 +290,7 @@ export const RoadmapSection: React.FC<RoadmapSectionProps> = ({
               </span>
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums text-emerald-700 dark:text-emerald-400 font-semibold">
-                {activeTrack.matchScore}% aderência ao seu perfil ({dominant})
+                {activeTrack.matchScore}% aderência ao seu perfil ({PROFILES[dominant].title})
               </span>
             </div>
 
@@ -303,7 +304,7 @@ export const RoadmapSection: React.FC<RoadmapSectionProps> = ({
 
             <div className="p-3.5 rounded-xl bg-white dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-500/30 text-xs text-slate-700 dark:text-indigo-200 leading-relaxed">
               <strong className="font-semibold text-indigo-700 dark:text-indigo-300">
-                Como estudar esta área com seu perfil {dominant}:
+                Como estudar esta área com seu perfil {PROFILES[dominant].title}:
               </strong>{' '}
               {activeTrack.discAdvice[dominant]}
             </div>

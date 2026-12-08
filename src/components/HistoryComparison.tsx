@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
-import { TestRecord } from '../types/disc';
+import { TestRecord, DiscLetter } from '../types/disc';
 import { PROFILES } from '../data/discData';
-import { History, Trash2, ArrowRight, Eye, Calendar, Award } from 'lucide-react';
+import { History, Trash2, ArrowRight, Eye, Calendar, Award, Zap, Users, ShieldCheck, Search } from 'lucide-react';
 import { RadarChart } from './RadarChart';
+
+const PROFILE_ICON_MAP: Record<DiscLetter, React.FC<{ className?: string }>> = {
+  D: Zap,
+  I: Users,
+  S: ShieldCheck,
+  C: Search,
+};
 
 interface HistoryComparisonProps {
   records: TestRecord[];
@@ -37,7 +44,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
           Nenhum teste salvo ainda
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
-          Ao concluir uma avaliação comportamental DISC Tech, você poderá salvar o resultado para comparar sua evolução ao longo do tempo.
+          Ao concluir uma avaliação comportamental no Mapa Tech, o resultado fica salvo aqui para você comparar sua evolução ao longo do tempo.
         </p>
         <button
           type="button"
@@ -95,7 +102,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
               >
                 {records.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.name} ({new Date(r.date).toLocaleDateString('pt-BR')}) - {r.dominant}
+                    {r.name} ({new Date(r.date).toLocaleDateString('pt-BR')}) - {PROFILES[r.dominant].title}
                   </option>
                 ))}
               </select>
@@ -108,7 +115,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
               >
                 {records.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.name} ({new Date(r.date).toLocaleDateString('pt-BR')}) - {r.dominant}
+                    {r.name} ({new Date(r.date).toLocaleDateString('pt-BR')}) - {PROFILES[r.dominant].title}
                   </option>
                 ))}
               </select>
@@ -122,21 +129,21 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
                 {new Date(recordA.date).toLocaleDateString('pt-BR')} · {recordA.name}
               </div>
               <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                {PROFILES[recordA.dominant].title} ({recordA.dominant})
+                Perfil {PROFILES[recordA.dominant].title}
               </h4>
               <RadarChart pct={recordA.pct} size={260} />
-              <div className="grid grid-cols-4 gap-2 w-full mt-4 font-mono tabular-nums text-xs">
+              <div className="grid grid-cols-4 gap-2 w-full mt-4 font-mono tabular-nums text-[11px]">
                 <div className="p-1.5 rounded bg-rose-50 dark:bg-red-950/20 text-rose-700 dark:text-red-300 font-semibold">
-                  D: {recordA.pct.D}%
+                  Exec: {recordA.pct.D}%
                 </div>
                 <div className="p-1.5 rounded bg-amber-50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 font-semibold">
-                  I: {recordA.pct.I}%
+                  Cone: {recordA.pct.I}%
                 </div>
                 <div className="p-1.5 rounded bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 font-semibold">
-                  S: {recordA.pct.S}%
+                  Cons: {recordA.pct.S}%
                 </div>
                 <div className="p-1.5 rounded bg-sky-50 dark:bg-cyan-950/20 text-sky-700 dark:text-cyan-300 font-semibold">
-                  C: {recordA.pct.C}%
+                  Anal: {recordA.pct.C}%
                 </div>
               </div>
             </div>
@@ -147,21 +154,21 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
                 {new Date(recordB.date).toLocaleDateString('pt-BR')} · {recordB.name}
               </div>
               <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                {PROFILES[recordB.dominant].title} ({recordB.dominant})
+                Perfil {PROFILES[recordB.dominant].title}
               </h4>
               <RadarChart pct={recordB.pct} size={260} />
-              <div className="grid grid-cols-4 gap-2 w-full mt-4 font-mono tabular-nums text-xs">
+              <div className="grid grid-cols-4 gap-2 w-full mt-4 font-mono tabular-nums text-[11px]">
                 <div className="p-1.5 rounded bg-rose-50 dark:bg-red-950/20 text-rose-700 dark:text-red-300 font-semibold">
-                  D: {recordB.pct.D}%
+                  Exec: {recordB.pct.D}%
                 </div>
                 <div className="p-1.5 rounded bg-amber-50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 font-semibold">
-                  I: {recordB.pct.I}%
+                  Cone: {recordB.pct.I}%
                 </div>
                 <div className="p-1.5 rounded bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 font-semibold">
-                  S: {recordB.pct.S}%
+                  Cons: {recordB.pct.S}%
                 </div>
                 <div className="p-1.5 rounded bg-sky-50 dark:bg-cyan-950/20 text-sky-700 dark:text-cyan-300 font-semibold">
-                  C: {recordB.pct.C}%
+                  Anal: {recordB.pct.C}%
                 </div>
               </div>
             </div>
@@ -178,6 +185,7 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
         <div className="space-y-3">
           {records.map((rec) => {
             const p = PROFILES[rec.dominant];
+            const RecIcon = PROFILE_ICON_MAP[rec.dominant];
             return (
               <div
                 key={rec.id}
@@ -185,14 +193,14 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-base shrink-0 border"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
                     style={{
                       backgroundColor: `${p.color}18`,
                       color: p.color,
                       borderColor: `${p.color}40`,
                     }}
                   >
-                    {rec.dominant}
+                    <RecIcon className="w-5 h-5" />
                   </div>
 
                   <div>
@@ -216,11 +224,11 @@ export const HistoryComparison: React.FC<HistoryComparisonProps> = ({
                 </div>
 
                 <div className="flex items-center gap-3 self-end sm:self-center">
-                  <div className="hidden sm:flex items-center gap-2 font-mono tabular-nums text-xs text-slate-600 dark:text-slate-400">
-                    <span className="text-rose-600 dark:text-red-400 font-semibold">D:{rec.pct.D}%</span>
-                    <span className="text-amber-600 dark:text-amber-400 font-semibold">I:{rec.pct.I}%</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">S:{rec.pct.S}%</span>
-                    <span className="text-sky-600 dark:text-cyan-400 font-semibold">C:{rec.pct.C}%</span>
+                  <div className="hidden sm:flex items-center gap-2 font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-400">
+                    <span className="text-rose-600 dark:text-red-400 font-semibold">Exec:{rec.pct.D}%</span>
+                    <span className="text-amber-600 dark:text-amber-400 font-semibold">Cone:{rec.pct.I}%</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Cons:{rec.pct.S}%</span>
+                    <span className="text-sky-600 dark:text-cyan-400 font-semibold">Anal:{rec.pct.C}%</span>
                   </div>
 
                   <button

@@ -52,7 +52,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
     return [
       {
         key: 'D',
-        name: 'Dominância',
+        name: 'Executor',
         letter: 'D',
         angle: -Math.PI / 2,
         color: 'var(--D)',
@@ -61,7 +61,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
       },
       {
         key: 'I',
-        name: 'Influência',
+        name: 'Conector',
         letter: 'I',
         angle: 0,
         color: 'var(--I)',
@@ -70,7 +70,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
       },
       {
         key: 'S',
-        name: 'Estabilidade',
+        name: 'Consistente',
         letter: 'S',
         angle: Math.PI / 2,
         color: 'var(--S)',
@@ -79,7 +79,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
       },
       {
         key: 'C',
-        name: 'Conformidade',
+        name: 'Analítico',
         letter: 'C',
         angle: Math.PI,
         color: 'var(--C)',
@@ -126,7 +126,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
           viewBox={`0 0 ${vbWidth} ${vbHeight}`}
           className="w-full h-auto block"
           role="img"
-          aria-label="Gráfico de radar do perfil comportamental DISC"
+          aria-label="Gráfico de radar do perfil comportamental"
         >
           <defs>
             <linearGradient id="userRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -206,7 +206,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
                 tabIndex={interactive ? 0 : undefined}
                 role={interactive ? 'button' : undefined}
                 aria-pressed={interactive ? pinnedAxis === a.key : undefined}
-                aria-label={`${a.letter} ${a.name}: ${a.userScore}%`}
+                aria-label={`${a.name}: ${a.userScore}%`}
                 onMouseEnter={() => interactive && setHoveredAxis(a.key)}
                 onMouseLeave={() => interactive && setHoveredAxis(null)}
                 onFocus={() => interactive && setHoveredAxis(a.key)}
@@ -283,10 +283,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
                 }
               >
                 <text x={x} y={y} textAnchor={textAnchor} fontSize="12" fontWeight="600">
-                  <tspan fill={a.color} fontWeight="700">
-                    {a.letter}
-                  </tspan>
-                  <tspan className="fill-slate-800 dark:fill-slate-200"> · {a.name}</tspan>
+                  <tspan className="fill-slate-800 dark:fill-slate-200">{a.name}</tspan>
                 </text>
                 <text
                   x={x}
@@ -312,9 +309,10 @@ export const RadarChart: React.FC<RadarChartProps> = ({
             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                  <span style={{ color: inspectedAxis.color }} className="font-mono font-bold">
-                    {inspectedAxis.letter}
-                  </span>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full inline-block"
+                    style={{ backgroundColor: inspectedAxis.color }}
+                  />
                   <span>{inspectedAxis.name}</span>
                 </div>
                 <span className="font-mono tabular-nums text-xs text-slate-900 dark:text-white font-semibold">
@@ -327,7 +325,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
             </div>
           ) : (
             <div className="text-center text-[11px] text-slate-500 py-1.5">
-              Passe o mouse ou clique em um eixo (D, I, S, C) para ver o detalhamento.
+              Passe o mouse ou clique em um eixo (Executor, Conector, Consistente ou Analítico) para ver o detalhamento.
             </div>
           )}
         </div>
@@ -337,7 +335,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
       <div className="w-full mt-3 pt-3 border-t border-[var(--line)] flex items-center justify-center gap-3 text-xs text-[var(--muted)] select-none">
         <div className="flex items-center gap-2">
           <span className="w-3.5 h-2 rounded-xs inline-block" style={{ background: 'linear-gradient(135deg, var(--a1), var(--a2))' }} />
-          <span className="font-medium text-[var(--fg)]">Seu Perfil DISC</span>
+          <span className="font-medium text-[var(--fg)]">Seu Mapa Comportamental</span>
         </div>
         <span className="opacity-40" aria-hidden="true">·</span>
         <span className="text-[11px] mono tabular-nums text-[var(--muted)]">

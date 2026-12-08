@@ -203,12 +203,22 @@ export const QUESTIONS: Question[] = [
   },
 ];
 
+export const PROFILE_META: Record<
+  DiscLetter,
+  { name: string; short: string; subtitle: string; code: string }
+> = {
+  D: { name: 'Executor', short: 'Exec.', subtitle: 'Ação & Resultado', code: 'EX' },
+  I: { name: 'Conector', short: 'Cone.', subtitle: 'Pessoas & Visão', code: 'CO' },
+  S: { name: 'Consistente', short: 'Cons.', subtitle: 'Ritmo & Constância', code: 'CS' },
+  C: { name: 'Analítico', short: 'Anal.', subtitle: 'Lógica & Qualidade', code: 'AN' },
+};
+
 export const PROFILES: Record<DiscLetter, ProfileDetails> = {
   D: {
     letter: "D",
-    title: "O Tech Lead Executor",
-    tagline: "Decisão rápida, foco em resultado, impacto e entrega em produção.",
-    summary: "Profissionais com alta Dominância são movidos por desafios e velocidade. Assumem riscos calculados, removem bloqueios e mantêm o time focado no objetivo final sem hesitação.",
+    title: "Executor",
+    tagline: "Decisão rápida, foco em resultado, impacto e entregas concretas.",
+    summary: "Profissionais de perfil Executor são movidos por desafios práticos e velocidade. Assumem iniciativa, removem bloqueios e mantêm o time focado no objetivo final sem hesitação.",
     superpowers: [
       "Toma decisões importantes sob pressão sem paralisar o ritmo do time",
       "Transforma tarefas paradas em entregas reais com velocidade notável",
@@ -225,7 +235,7 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
         fix: "Ajuste prático: Encare processos organizados como um acelerador da equipe: rotinas claras existem para escalar sua capacidade de delegar com segurança, não para travar entregas."
       }
     ],
-    careers: ["Tech Lead", "Engineering Manager", "Head of Engineering", "Staff Engineer", "Product Owner"],
+    careers: ["Produto & Agilidade", "Desenvolvimento Backend", "Suporte Técnico & Cloud", "Análise de Dados & BI", "Qualidade de Software (QA)"],
     growthAreas: [
       "Praticar escuta ativa: ouvir até o final da explicação antes de formular a resposta",
       "Empatia nas revisões e feedbacks: focar na melhoria e no aprendizado, preservando as pessoas",
@@ -239,9 +249,9 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
   },
   I: {
     letter: "I",
-    title: "O Catalisador de Times",
+    title: "Conector",
     tagline: "Conecta pessoas, articula visões, contagia equipes e cria pontes entre tecnologia e negócios.",
-    summary: "Profissionais com alta Influência impulsionam a cultura colaborativa. Transformam ideias abstratas em projetos envolventes, comunicam-se com facilidade com áreas não técnicas e mantêm o time engajado.",
+    summary: "Profissionais de perfil Conector impulsionam a cultura colaborativa. Transformam ideias abstratas em projetos envolventes, comunicam-se com facilidade com áreas não técnicas e mantêm o time engajado.",
     superpowers: [
       "Traduz conceitos técnicos complexos em linguagem simples para diferentes públicos",
       "Cria um ambiente de confiança, abertura e cooperação dentro da equipe",
@@ -255,7 +265,7 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
       },
       {
         issue: "Prazos Otimistas Demais: Subestimar o tempo e a complexidade real das entregas",
-        fix: "Ajuste prático: Valide suas estimativas com um colega de perfil mais analítico ('C') antes de confirmar prazos. Sua comunicação ganha ainda mais credibilidade com previsibilidade."
+        fix: "Ajuste prático: Valide suas estimativas com um colega de perfil Analítico antes de confirmar prazos. Sua comunicação ganha ainda mais credibilidade com previsibilidade."
       }
     ],
     careers: ["Product Designer / UX", "Product Manager", "Developer Relations (DevRel)", "Scrum Master / Agile Coach", "Solutions Engineer"],
@@ -272,9 +282,9 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
   },
   S: {
     letter: "S",
-    title: "O Engenheiro Estável",
-    tagline: "Confiável, consistente, resiliente e o verdadeiro alicerce da equipe.",
-    summary: "Profissionais com alta Estabilidade são a base de qualquer time de alta performance. Entregam com constância, apoiam novos integrantes e garantem que sistemas e rotinas operem com tranquilidade duradoura.",
+    title: "Consistente",
+    tagline: "Confiável, organizado, resiliente e o verdadeiro alicerce da equipe.",
+    summary: "Profissionais de perfil Consistente são a base de qualquer time de alta performance. Entregam com constância, apoiam novos integrantes e garantem que sistemas e rotinas operem com tranquilidade duradoura.",
     superpowers: [
       "Mantém serenidade e clareza mesmo em momentos críticos de pressão ou instabilidade",
       "Excepcional na integração de novos colegas, mentoria empática e troca de conhecimento",
@@ -305,9 +315,9 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
   },
   C: {
     letter: "C",
-    title: "O Arquiteto Analítico",
-    tagline: "Precisão, excelência técnica, rigor estrutural e qualidade acima da média.",
-    summary: "Profissionais com alta Conformidade são os guardiões da qualidade. Antecipam falhas discretas, estruturam soluções bem pensadas e garantem que produtos cresçam com segurança e critérios sólidos.",
+    title: "Analítico",
+    tagline: "Precisão, raciocínio lógico, rigor estrutural e qualidade acima da média.",
+    summary: "Profissionais de perfil Analítico são os guardiões da qualidade. Antecipam falhas discretas, estruturam soluções bem pensadas e garantem que produtos cresçam com segurança e critérios sólidos.",
     superpowers: [
       "Atenção minuciosa a cenários de exceção, consistência de dados e segurança",
       "Capacidade analítica para decompor problemas complexos em etapas claras",
@@ -340,88 +350,88 @@ export const PROFILES: Record<DiscLetter, ProfileDetails> = {
 
 export const DUAL_PROFILES: Record<string, DualProfile> = {
   "DI": {
-    code: "DI",
+    code: "Executor + Conector",
     title: "O Visionário Empreendedor",
-    subtitle: "Dominância + Influência",
-    description: "Combina velocidade de decisão com forte capacidade de persuasão e entusiasmo. Ideal para liderar startups, squads de inovação e produtos do zero (0 to 1).",
-    naturalStrength: "Capacidade ímpar de engajar desenvolvedores e convencer diretores a comprar a visão técnica."
+    subtitle: "Executor + Conector",
+    description: "Combina velocidade de decisão com forte capacidade de comunicação e entusiasmo. Ideal para liderar iniciativas de produto, inovação e projetos do zero.",
+    naturalStrength: "Capacidade ímpar de engajar colegas e convencer clientes e lideranças a abraçar uma visão."
   },
   "DC": {
-    code: "DC",
-    title: "O Arquiteto Estrategista",
-    subtitle: "Dominância + Conformidade",
-    description: "Une pragmatismo de entrega à alta exigência técnica. Focado em resultados escaláveis, com métricas sólidas e arquiteturas eficientes.",
-    naturalStrength: "Toma decisões duras baseadas em fatos incontestáveis, unindo velocidade e rigor analítico."
+    code: "Executor + Analítico",
+    title: "O Estrategista de Soluções",
+    subtitle: "Executor + Analítico",
+    description: "Une pragmatismo de entrega à alta exigência técnica. Focado em resultados escaláveis, com métricas sólidas e estruturas bem planejadas.",
+    naturalStrength: "Toma decisões firmes baseadas em fatos concretos, unindo velocidade e rigor analítico."
   },
   "DS": {
-    code: "DS",
-    title: "O Gestor de Entregas (Delivery Lead)",
-    subtitle: "Dominância + Estabilidade",
-    description: "Pragmático e persistente. Conduz o time com firmeza e estabilidade sem deixar a peteca cair durante maratonas longas de produto.",
+    code: "Executor + Consistente",
+    title: "O Condutor de Entregas",
+    subtitle: "Executor + Consistente",
+    description: "Pragmático e persistente. Conduz projetos com firmeza e estabilidade sem perder o ritmo durante jornadas longas de aprendizado ou entrega.",
     naturalStrength: "Capacidade de sustentar o ritmo de entregas contínuas mantendo a integridade da equipe."
   },
   "ID": {
-    code: "ID",
-    title: "O Tech Evangelist",
-    subtitle: "Influência + Dominância",
-    description: "Carismático e focado em metas. Excelente em abrir novos mercados técnicos, mobilizar comunidades open-source e fechar parcerias.",
-    naturalStrength: "Move squads inteiras com energia contagiante e liderança participativa e dinâmica."
+    code: "Conector + Executor",
+    title: "O Mobilizador de Projetos",
+    subtitle: "Conector + Executor",
+    description: "Comunicativo e focado em metas. Excelente em abrir novas frentes, mobilizar grupos de estudo ou produto e transformar ideias em ações.",
+    naturalStrength: "Move times inteiros com energia contagiante e colaboração dinâmica."
   },
   "IS": {
-    code: "IS",
-    title: "O Champion de Cultura & Squad",
-    subtitle: "Influência + Estabilidade",
-    description: "O parceiro ideal de qualquer time. Cuida da saúde emocional da equipe, resolve conflitos antes que explodam e cria um ambiente acolhedor.",
-    naturalStrength: "Criação de times coesos onde as pessoas adoram trabalhar e a taxa de turnover é mínima."
+    code: "Conector + Consistente",
+    title: "O Facilitador de Equipes",
+    subtitle: "Conector + Consistente",
+    description: "O parceiro ideal de qualquer time. Cuida do alinhamento humano, resolve conflitos cedo e cria um ambiente acolhedor e produtivo.",
+    naturalStrength: "Criação de times coesos onde a comunicação flui e as entregas caminham sem atrito."
   },
   "IC": {
-    code: "IC",
-    title: "O Consultor Técnico / Solutions Architect",
-    subtitle: "Influência + Conformidade",
-    description: "Articula aspectos técnicos minuciosos com elegância didática. Muito requisitado para consultorias de soluções, pré-vendas e arquitetura de clientes.",
-    naturalStrength: "Consegue defender especificações técnicas profundas de forma cativante e crível."
+    code: "Conector + Analítico",
+    title: "O Tradutor Técnico",
+    subtitle: "Conector + Analítico",
+    description: "Articula aspectos técnicos detalhados com clareza didática. Muito valorizado em UX, Dados, Produto e atendimento técnico consultivo.",
+    naturalStrength: "Consegue explicar análises e soluções técnicas complexas de forma cativante e clara."
   },
   "SD": {
-    code: "SD",
+    code: "Consistente + Executor",
     title: "O Operador de Alta Confiabilidade",
-    subtitle: "Estabilidade + Dominância",
-    description: "Metódico porém determinado. Quando assume um compromisso, entrega mesmo com intempéries. Excelente em sustentar infraestruturas críticas.",
-    naturalStrength: "Execução resiliente de planos estratégicos sem desvios operacionais."
+    subtitle: "Consistente + Executor",
+    description: "Metódico porém determinado. Quando assume um compromisso, entrega mesmo diante de imprevistos. Excelente em sustentar operações críticas.",
+    naturalStrength: "Execução resiliente de planos práticos sem desvios operacionais."
   },
   "SI": {
-    code: "SI",
-    title: "O Mentor de Engenharia",
-    subtitle: "Estabilidade + Influência",
-    description: "Paciência infinita para formar novos talentos, empatia exemplar e capacidade de gerar consenso suave e sustentável.",
-    naturalStrength: "Desenvolvimento humano de engenheiros e consolidação de boas práticas interpessoais."
+    code: "Consistente + Conector",
+    title: "O Apoiador Colaborativo",
+    subtitle: "Consistente + Conector",
+    description: "Paciência exemplar para colaborar, empatia genuína e facilidade para gerar consenso suave e sustentável no grupo.",
+    naturalStrength: "Integração de pessoas, documentação acessível e boas práticas de trabalho em equipe."
   },
   "SC": {
-    code: "SC",
-    title: "O Guardião da Qualidade & Confiabilidade",
-    subtitle: "Estabilidade + Conformidade",
-    description: "Disciplinado, meticuloso e focado no longo prazo. Garante que sistemas legados e esteiras CI/CD operem como um relógio suíço.",
-    naturalStrength: "Previsibilidade absoluta e manutenção de padrões técnicos impecáveis sob qualquer cenário."
+    code: "Consistente + Analítico",
+    title: "O Guardião da Qualidade",
+    subtitle: "Consistente + Analítico",
+    description: "Disciplinado, meticuloso e focado no longo prazo. Garante que dados, testes e rotinas funcionem com precisão e confiabilidade.",
+    naturalStrength: "Previsibilidade absoluta e manutenção de padrões de qualidade em qualquer cenário."
   },
   "CD": {
-    code: "CD",
-    title: "O Diretor Técnico de Padrões",
-    subtitle: "Conformidade + Dominância",
-    description: "Exige perfeição técnica e não tem medo de rejeitar soluções subótimas. Define padrões globais de engenharia e compliance.",
-    naturalStrength: "Imposição de qualidade técnica incontestável e erradicação de débito arquitetural."
+    code: "Analítico + Executor",
+    title: "O Especialista de Padrões",
+    subtitle: "Analítico + Executor",
+    description: "Exige qualidade e não tem receio de corrigir falhas estruturais. Define critérios claros de organização, dados e confiabilidade.",
+    naturalStrength: "Eleva o padrão técnico das entregas eliminando falhas antes que cheguem ao usuário."
   },
   "CI": {
-    code: "CI",
+    code: "Analítico + Conector",
     title: "O Pesquisador & Educador Tech",
-    subtitle: "Conformidade + Influência",
-    description: "Analisa a fundo e adora compartilhar os achados. Excelente escrevendo documentação primorosa, RFCs e dando treinamentos avançados.",
-    naturalStrength: "Transforma pesquisas complexas em guias e especificações claras e inspiradoras."
+    subtitle: "Analítico + Conector",
+    description: "Analisa a fundo e gosta de compartilhar descobertas. Excelente criando guias, apresentações de dados e documentação clara.",
+    naturalStrength: "Transforma análises complexas em explicações claras, visuais e inspiradoras."
   },
   "CS": {
-    code: "CS",
-    title: "O Engenheiro de Missão Crítica",
-    subtitle: "Conformidade + Estabilidade",
-    description: "Rigoroso, silencioso e extremamente meticuloso. Ideal para sistemas financeiros, infraestruturas bancárias e segurança defensiva.",
-    naturalStrength: "Zero tolerância a falhas e atenção irrepreensível a cada vírgula do código e do contrato."
+    code: "Analítico + Consistente",
+    title: "O Especialista de Precisão",
+    subtitle: "Analítico + Consistente",
+    description: "Rigoroso, calmo e extremamente meticuloso. Ideal para análise de dados, testes de qualidade (QA), segurança e rotinas críticas.",
+    naturalStrength: "Atenção irrepreensível a cada detalhe, regra de negócio e validação técnica."
   }
 };
 

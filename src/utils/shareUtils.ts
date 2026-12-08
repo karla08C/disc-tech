@@ -106,31 +106,31 @@ export function generateSocialPostText(
   const userName = data.name || 'Profissional Tech';
 
   if (platform === 'twitter') {
-    return `Meu perfil comportamental no DISC Tech: ${title}\n` +
-      `Distribuição: D: ${data.pct.D}% | I: ${data.pct.I}% | S: ${data.pct.S}% | C: ${data.pct.C}%\n` +
-      `Veja minha análise completa e trilhas recomendadas:\n${url}\n\n#DISCTech #CarreiraTech`;
+    return `Meu perfil comportamental no Mapa Tech: ${title}\n` +
+      `Distribuição: Executor: ${data.pct.D}% | Conector: ${data.pct.I}% | Consistente: ${data.pct.S}% | Analítico: ${data.pct.C}%\n` +
+      `Veja minha análise completa e trilhas recomendadas:\n${url}\n\n#MapaTech #CarreiraTech`;
   }
 
   if (platform === 'whatsapp') {
-    return `*DISC Tech — Análise Comportamental para TI*\n` +
+    return `*Mapa Tech — Análise de Perfil Comportamental para TI*\n` +
       `Confira o perfil mapeado de ${userName}:\n` +
-      `*Dominante:* ${title} (${data.dominant})\n` +
-      `*Distribuição:* D:${data.pct.D}% | I:${data.pct.I}% | S:${data.pct.S}% | C:${data.pct.C}%\n` +
+      `*Perfil Dominante:* ${title}\n` +
+      `*Distribuição:* Executor:${data.pct.D}% | Conector:${data.pct.I}% | Consistente:${data.pct.S}% | Analítico:${data.pct.C}%\n` +
       (dual ? `*Diferencial:* ${dual.naturalStrength}\n` : '') +
       `\nVeja o relatório interativo completo aqui:\n${url}`;
   }
 
   // LinkedIn format
-  return `Acabei de mapear meu perfil comportamental no DISC Tech.\n\n` +
-    `Resultado dominante: ${data.dominant} — ${title}\n` +
-    `Distribuição DISC:\n` +
-    `- Dominância (D): ${data.pct.D}% (Iniciativa e resolução de problemas)\n` +
-    `- Influência (I): ${data.pct.I}% (Comunicação e articulação)\n` +
-    `- Estabilidade (S): ${data.pct.S}% (Consistência e previsibilidade)\n` +
-    `- Conformidade (C): ${data.pct.C}% (Rigor analítico e qualidade)\n\n` +
+  return `Acabei de mapear meu perfil comportamental no Mapa Tech.\n\n` +
+    `Resultado dominante: ${title}\n` +
+    `Distribuição Comportamental:\n` +
+    `- Executor: ${data.pct.D}% (Iniciativa, ação e foco em resultado)\n` +
+    `- Conector: ${data.pct.I}% (Comunicação, empatia e articulação)\n` +
+    `- Consistente: ${data.pct.S}% (Ritmo, organização e estabilidade)\n` +
+    `- Analítico: ${data.pct.C}% (Lógica, precisão e qualidade)\n\n` +
     (dual ? `Diferencial no trabalho em equipe: "${dual.naturalStrength}"\n\n` : '') +
-    `Confira meu relatório interativo com áreas recomendadas e roadmap:\n${url}\n\n` +
-    `#DISCTech #TransicaoDeCarreira #TechCareer #DesenvolvimentoProfissional`;
+    `Confira meu relatório interativo com áreas recomendadas e trilha de estudos:\n${url}\n\n` +
+    `#MapaTech #TransicaoDeCarreira #TechCareer #DesenvolvimentoProfissional`;
 }
 
 /**

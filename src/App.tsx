@@ -22,64 +22,70 @@ import { decodeSharedProfile, buildAnswersFromPercentages } from './utils/shareU
 import { PROFILES } from './data/discData';
 import { PREVIOUS_BACKGROUNDS } from './data/transitionData';
 import { AmbientLayer } from './components/AmbientLayer';
+import { SquadSoftSkillsRadar } from './components/SquadSoftSkillsRadar';
 import { burst, getDiscColor, useVisualEffects } from './utils/visualFx';
 import {
   ArrowRight,
   SlidersHorizontal,
-  CheckCircle2,
   Award,
   RotateCcw,
   Layers,
-  Compass,
+  Map,
+  Route,
   FolderGit2,
   FileText,
+  Zap,
+  Users,
+  ShieldCheck,
+  Search,
+  BrainCircuit,
 } from 'lucide-react';
 
 interface ArchetypePreview {
   letter: DiscLetter;
   title: string;
-  shortLabel: string;
   subtitle: string;
   description: string;
   careersMatch: string[];
+  Icon: React.FC<{ className?: string }>;
 }
 
 const LP_ARCHETYPES: ArchetypePreview[] = [
   {
     letter: 'D',
-    title: 'O Impulsionador',
-    shortLabel: 'Perfil Executor',
-    subtitle: 'Perfil Executor · Ação & Resultado',
+    title: 'Executor',
+    subtitle: 'Ação, Decisão & Resultado',
     description:
       'Vai direto ao ponto, toma decisões rápidas, destrava gargalos e transforma ideias em entregas reais.',
     careersMatch: ['Produto & Agilidade', 'Backend', 'Suporte & Cloud'],
+    Icon: Zap,
   },
   {
     letter: 'I',
-    title: 'O Articulador',
-    shortLabel: 'Perfil Conector',
-    subtitle: 'Perfil Conector · Pessoas & Visão',
+    title: 'Conector',
+    subtitle: 'Pessoas, Comunicação & Visão',
     description:
       'Aproxima pessoas, traduz o que o cliente precisa, engaja equipes e cria pontes entre negócios e tecnologia.',
     careersMatch: ['UX / UI Design', 'Produto & Agilidade', 'Frontend'],
+    Icon: Users,
   },
   {
     letter: 'S',
-    title: 'O Sustentador',
-    shortLabel: 'Perfil Consistente',
-    subtitle: 'Perfil Consistente · Ritmo & Estabilidade',
+    title: 'Consistente',
+    subtitle: 'Ritmo, Organização & Constância',
     description:
-      'Mantém a operação rodando com estabilidade, calma e previsibilidade, sendo o alicerce confiável do time.',
+      'Mantém a operação rodando com constância, calma e previsibilidade, sendo o alicerce confiável do time.',
     careersMatch: ['Suporte & Cloud', 'QA / Tester', 'Análise de Dados & BI'],
+    Icon: ShieldCheck,
   },
   {
     letter: 'C',
-    title: 'O Investigador',
-    shortLabel: 'Perfil Analítico',
-    subtitle: 'Perfil Analítico · Lógica & Qualidade',
+    title: 'Analítico',
+    subtitle: 'Lógica, Precisão & Qualidade',
     description:
       'Investiga detalhes, valida padrões com rigor e garante que dados, regras e sistemas funcionem sem falhas.',
     careersMatch: ['Análise de Dados & BI', 'Segurança & GRC', 'QA / Tester', 'Backend'],
+    Icon: Search,
   },
 ];
 
@@ -95,7 +101,6 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('disc_tech_theme');
       if (stored === 'dark' || stored === 'light') return stored;
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
     }
     return 'light';
   });
@@ -110,30 +115,16 @@ export default function App() {
   const [selectedTargetRole, setSelectedTargetRole] = useState<string>('Primeira Vaga em TI (Júnior / Estágio)');
   const [sharedBanner, setSharedBanner] = useState<{ isShared: boolean; name: string; dominant: DiscLetter } | null>(null);
 
-  // Sync data-theme + Tailwind .dark class; follow OS theme unless manually chosen
+  // Sync data-theme + Tailwind .dark class (light default for crisp white/purple/lemon palette)
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.classList.toggle('dark', theme === 'dark');
-      if (hasManualTheme) {
-        document.documentElement.setAttribute('data-theme', theme);
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
+      document.documentElement.setAttribute('data-theme', theme);
     }
     if (typeof window !== 'undefined' && hasManualTheme) {
       localStorage.setItem('disc_tech_theme', theme);
     }
   }, [theme, hasManualTheme]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || hasManualTheme) return;
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      setTheme(e.matches ? 'dark' : 'light');
-    };
-    mql.addEventListener('change', handleChange);
-    return () => mql.removeEventListener('change', handleChange);
-  }, [hasManualTheme]);
 
   useVisualEffects([activeTab, quizActive, answers.length]);
 
@@ -286,7 +277,7 @@ export default function App() {
             <strong className="text-slate-900 dark:text-white font-semibold">{sharedBanner.name}</strong>{' '}
             (Perfil Dominante:{' '}
             <span className="mono text-indigo-700 dark:text-indigo-300 font-bold">
-              {sharedBanner.dominant} — {PROFILES[sharedBanner.dominant]?.title}
+              {PROFILES[sharedBanner.dominant]?.title}
             </span>
             ).
           </div>
@@ -303,7 +294,7 @@ export default function App() {
               }}
               className="btn-accent px-3 py-1.5 rounded-lg font-semibold text-xs transition cursor-pointer"
             >
-              Fazer meu próprio teste DISC Tech
+              Fazer meu próprio teste no Mapa Tech
             </button>
             <button
               type="button"
@@ -346,108 +337,149 @@ export default function App() {
                 />
               ) : (
                 <div className="w-full">
-                  {/* HERO SECTION */}
-                  <section id="topo" className="pt-10 pb-12 sm:pt-14 sm:pb-16">
+                  {/* HERO SECTION — Asymmetric 2-Column Editorial Split */}
+                  <section id="topo" className="pt-10 pb-14 sm:pt-16 sm:pb-20">
                     <div className="max-w-6xl mx-auto px-4 sm:px-6">
-                      <div className="max-w-3xl mx-auto text-center rv">
-                        <div className="inline-flex items-center gap-2 mono text-xs text-[var(--a1)] font-medium mb-5">
-                          <span>DISC Tech 2.0 · Inteligência Comportamental &amp; Transição para TI</span>
-                        </div>
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        {/* Left Column: Editorial Headline + Metrics */}
+                        <div className="lg:col-span-7 rv text-left">
+                          <p className="mono text-xs font-medium text-[var(--a1)] mb-4">
+                            Mapa Tech · Diagnóstico de Carreira em Tecnologia
+                          </p>
 
-                        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--fg)] leading-[1.15] mb-5 text-balance">
-                          Encontre a porta de entrada certa para você na tecnologia —{' '}
-                          <span className="bg-gradient-to-r from-[var(--a1)] to-[var(--a2)] bg-clip-text text-transparent">
-                            sem precisar começar do zero.
-                          </span>
-                        </h1>
-
-                        <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed mb-9 max-w-2xl mx-auto font-light">
-                          Você não precisa virar programador(a) para construir uma carreira em TI. Em 3 minutos, cruzamos seu perfil DISC com a sua experiência atual para revelar suas áreas de maior vantagem competitiva, com plano semanal de 30 dias e 1º projeto de portfólio.
-                        </p>
-                      </div>
-
-                      {/* Quick Start 2-Column Form Card */}
-                      <div className="max-w-3xl mx-auto glass rv p-6 sm:p-8">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6 text-left">
-                          <div>
-                            <label
-                              htmlFor="name-input"
-                              className="block text-xs sm:text-sm font-semibold text-[var(--fg)] mb-2"
-                            >
-                              Como prefere ser chamado(a)?
-                            </label>
-                            <input
-                              id="name-input"
-                              type="text"
-                              value={userName}
-                              onChange={(e) => setUserName(e.target.value)}
-                              placeholder="Ex: Lucas, Camila, Rafael..."
-                              maxLength={60}
-                              className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-white/75 dark:bg-white/[0.05] text-[var(--fg)] placeholder:text-[var(--muted)]/70 focus:border-[var(--a1)] focus:outline-none focus:ring-2 focus:ring-[var(--a1)]/30 transition"
-                            />
-                          </div>
-
-                          <div>
-                            <label
-                              htmlFor="bg-select"
-                              className="block text-xs sm:text-sm font-semibold text-[var(--fg)] mb-2"
-                            >
-                              Qual é o seu ponto de partida hoje?
-                            </label>
-                            <select
-                              id="bg-select"
-                              value={selectedBgId}
-                              onChange={(e) => setSelectedBgId(e.target.value)}
-                              className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-white/75 dark:bg-[#0f1128] text-[var(--fg)] focus:border-[var(--a1)] focus:outline-none focus:ring-2 focus:ring-[var(--a1)]/30 transition cursor-pointer"
-                            >
-                              {PREVIOUS_BACKGROUNDS.map((bg) => (
-                                <option key={bg.id} value={bg.id}>
-                                  {bg.label}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        </div>
-
-                        {/* Primary & Secondary Action Row */}
-                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={handleStartQuiz}
-                            className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl btn-accent font-semibold text-sm sm:text-base cursor-pointer"
+                          <h1
+                            className="font-bold tracking-tight text-[var(--fg)] mb-5 text-balance"
+                            style={{
+                              fontSize: 'clamp(2rem, 3.8vw, 3.15rem)',
+                              lineHeight: 1.09,
+                            }}
                           >
-                            <span>
-                              {currentResult
-                                ? 'Refazer Avaliação DISC (3 min)'
-                                : 'Fazer Avaliação DISC (3 min)'}
+                            Encontre a porta de entrada certa na tecnologia —{' '}
+                            <span className="text-[var(--a1)]">
+                              sem começar do zero.
                             </span>
-                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                          </button>
+                          </h1>
 
-                          <button
-                            type="button"
-                            onClick={() => navigateToTab('transition')}
-                            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[var(--line)] bg-white/70 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.09] text-[var(--fg)] font-semibold text-sm transition-colors cursor-pointer"
-                          >
-                            <SlidersHorizontal className="w-4 h-4 text-[var(--a1)]" aria-hidden="true" />
-                            <span>Ir para Simulador &amp; Carreiras</span>
-                          </button>
+                          <p className="text-base sm:text-[17px] text-[var(--muted)] leading-relaxed mb-8 max-w-xl font-normal">
+                            Você não precisa virar programador(a) para construir uma carreira em TI. Em 3 minutos, cruzamos seu perfil comportamental com a sua experiência atual para revelar suas áreas de maior vantagem competitiva, com plano de 30 dias e 1º projeto de portfólio.
+                          </p>
+
+                          {/* Clean Hairline Key Figures Strip */}
+                          <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-[var(--line)] max-w-lg">
+                            <div>
+                              <span className="block font-[Unbounded] text-xl sm:text-2xl font-semibold text-[var(--fg)] tabular-nums">
+                                20
+                              </span>
+                              <span className="block text-xs text-[var(--muted)] mt-1 leading-snug">
+                                Situações cotidianas sem siglas
+                              </span>
+                            </div>
+                            <div className="pl-4 sm:pl-6 border-l border-[var(--line)]">
+                              <span className="block font-[Unbounded] text-xl sm:text-2xl font-semibold text-[var(--fg)] tabular-nums">
+                                8
+                              </span>
+                              <span className="block text-xs text-[var(--muted)] mt-1 leading-snug">
+                                Portas de entrada com e sem código
+                              </span>
+                            </div>
+                            <div className="pl-4 sm:pl-6 border-l border-[var(--line)]">
+                              <span className="block font-[Unbounded] text-xl sm:text-2xl font-semibold text-[var(--fg)] tabular-nums">
+                                3 min
+                              </span>
+                              <span className="block text-xs text-[var(--muted)] mt-1 leading-snug">
+                                Roteiro semanal + 1º projeto
+                              </span>
+                            </div>
+                          </div>
                         </div>
 
-                        {/* Trust Strip */}
-                        <div className="mt-5 pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--muted)]">
-                          <span className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--S)' }} aria-hidden="true" />
-                            <span>20 situações cotidianas sem siglas técnicas</span>
-                          </span>
-                          <span className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--S)' }} aria-hidden="true" />
-                            <span>8 portas de entrada (com e sem código)</span>
-                          </span>
-                          <span className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--S)' }} aria-hidden="true" />
-                            <span>Roteiro semanal + 1º projeto prático</span>
-                          </span>
+                        {/* Right Column: Elevated Quick-Start Form Card */}
+                        <div className="lg:col-span-5 rv">
+                          <div className="glass p-6 sm:p-7 relative overflow-hidden">
+                            <div
+                              aria-hidden="true"
+                              className="absolute inset-x-0 top-0 h-[2px]"
+                              style={{
+                                background:
+                                  'linear-gradient(90deg, var(--a1), var(--a2))',
+                              }}
+                            />
+
+                            <div className="mb-5">
+                              <span className="mono text-[11px] font-medium text-[var(--a1)]">
+                                Início rápido
+                              </span>
+                              <h2 className="text-lg sm:text-xl font-bold text-[var(--fg)] mt-1">
+                                Mapeie seu perfil agora
+                              </h2>
+                            </div>
+
+                            <div className="space-y-4 mb-6 text-left">
+                              <div>
+                                <label
+                                  htmlFor="name-input"
+                                  className="block text-xs font-semibold text-[var(--fg)] mb-1.5"
+                                >
+                                  Como prefere ser chamado(a)?
+                                </label>
+                                <input
+                                  id="name-input"
+                                  type="text"
+                                  value={userName}
+                                  onChange={(e) => setUserName(e.target.value)}
+                                  placeholder="Ex: Lucas, Camila, Rafael..."
+                                  maxLength={60}
+                                  className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-white/80 dark:bg-white/[0.05] text-[var(--fg)] placeholder:text-[var(--muted)]/65 focus:border-[var(--a1)] focus:outline-none focus:ring-2 focus:ring-[var(--a1)]/25 transition"
+                                />
+                              </div>
+
+                              <div>
+                                <label
+                                  htmlFor="bg-select"
+                                  className="block text-xs font-semibold text-[var(--fg)] mb-1.5"
+                                >
+                                  Qual é o seu ponto de partida hoje?
+                                </label>
+                                <select
+                                  id="bg-select"
+                                  value={selectedBgId}
+                                  onChange={(e) => setSelectedBgId(e.target.value)}
+                                  className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-white/80 dark:bg-[#0f1128] text-[var(--fg)] focus:border-[var(--a1)] focus:outline-none focus:ring-2 focus:ring-[var(--a1)]/25 transition cursor-pointer"
+                                >
+                                  {PREVIOUS_BACKGROUNDS.map((bg) => (
+                                    <option key={bg.id} value={bg.id}>
+                                      {bg.label}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                            </div>
+
+                            {/* Primary Action + Quiet Secondary Link */}
+                            <div className="space-y-3">
+                              <button
+                                type="button"
+                                onClick={handleStartQuiz}
+                                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl btn-accent font-semibold text-sm cursor-pointer"
+                              >
+                                <span>
+                                  {currentResult
+                                    ? 'Refazer Avaliação de Perfil'
+                                    : 'Iniciar Avaliação de Perfil'}
+                                </span>
+                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => navigateToTab('transition')}
+                                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--fg)] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors cursor-pointer"
+                              >
+                                <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--a1)]" aria-hidden="true" />
+                                <span>Ou explorar direto no Simulador &amp; Carreiras</span>
+                              </button>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -455,12 +487,12 @@ export default function App() {
 
                   {/* COMPLETED DIAGNOSIS BANNER ON LP */}
                   {currentResult && dominantArchetype && secondaryArchetype && (
-                    <section id="resultado-disc-banner" className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 rv">
+                    <section id="resultado-perfil-banner" className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 rv">
                       <div
                         className="rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-white/15"
                         style={{
                           background:
-                            'linear-gradient(135deg, var(--a1) 0%, #2a3a9c 55%, #0d122b 100%)',
+                            'linear-gradient(135deg, #1e293b 0%, #312e81 55%, #0f172a 100%)',
                         }}
                       >
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -473,18 +505,13 @@ export default function App() {
                             </div>
 
                             <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                              Perfil Dominante: {dominantArchetype.letter} · {dominantArchetype.title}{' '}
-                              <span className="text-sm sm:text-base font-medium text-indigo-100">
-                                ({dominantArchetype.shortLabel})
-                              </span>
+                              Perfil Dominante: {dominantArchetype.title}
                             </h2>
 
                             <p className="text-indigo-100 text-sm sm:text-base leading-relaxed">
                               Com apoio secundário de{' '}
-                              <strong className="text-white">
-                                {secondaryArchetype.letter} · {secondaryArchetype.title} ({secondaryArchetype.shortLabel})
-                              </strong>
-                              . {dominantArchetype.description}
+                              <strong className="text-white">{secondaryArchetype.title}</strong>.{' '}
+                              {dominantArchetype.description}
                             </p>
 
                             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -509,7 +536,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          {/* Live D/I/S/C Distribution Card */}
+                          {/* Live Profile Distribution Card */}
                           <div className="bg-slate-950/45 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/15 min-w-[280px] space-y-3">
                             <div className="flex items-center justify-between text-xs font-semibold text-indigo-100 mb-1">
                               <span>Distribuição Comportamental</span>
@@ -527,9 +554,7 @@ export default function App() {
                               return (
                                 <div key={arq.letter} className="space-y-1">
                                   <div className="flex justify-between text-xs font-medium">
-                                    <span>
-                                      <strong className="mono">{arq.letter}</strong> · {arq.title}
-                                    </span>
+                                    <span>{arq.title}</span>
                                     <span className="mono tabular-nums">{pctVal}%</span>
                                   </div>
                                   <div className="w-full h-2 rounded-full bg-white/15 overflow-hidden">
@@ -550,28 +575,30 @@ export default function App() {
                     </section>
                   )}
 
-                  {/* OS 4 ARQUÉTIPOS COMPORTAMENTAIS NA TECNOLOGIA + 3 PILARES */}
+                  {/* OS 4 PERFIS COMPORTAMENTAIS NA TECNOLOGIA + NOTA METODOLÓGICA + 3 PILARES */}
                   <section
-                    id="arquetipos-disc"
-                    className="py-12 sm:py-16 border-t border-[var(--line)]"
+                    id="perfis-comportamentais"
+                    className="py-14 sm:py-20 border-t border-[var(--line)]"
                   >
                     <div className="max-w-6xl mx-auto px-4 sm:px-6">
                       <div className="max-w-2xl mb-10 rv">
-                        <span className="mono text-xs font-semibold uppercase tracking-wider text-[var(--a1)]">
-                          Metodologia DISC Aplicada
-                        </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mt-1.5 mb-3">
-                          Os 4 Arquétipos Comportamentais na Tecnologia
+                        <p className="mono text-xs font-medium text-[var(--a1)] mb-2">
+                          Mapeamento Comportamental Aplicado
+                        </p>
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] text-balance mb-3">
+                          Os 4 perfis comportamentais na tecnologia
                         </h2>
-                        <p className="text-[var(--muted)] text-sm sm:text-base font-light">
-                          Times de tecnologia de alta performance precisam de perfis complementares. Veja como cada traço comportamental se transforma em vantagem real no dia a dia de TI:
+                        <p className="text-[var(--muted)] text-sm sm:text-base font-normal leading-relaxed">
+                          Times de tecnologia de alta performance combinam perfis complementares. Veja como cada estilo vira vantagem competitiva no dia a dia de TI:
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-                        {LP_ARCHETYPES.map((arq) => {
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                        {LP_ARCHETYPES.map((arq, idx) => {
                           const cssVar = `var(--${arq.letter})`;
                           const isDominant = currentResult?.dominant === arq.letter;
+                          const IconComp = arq.Icon;
+                          const indexLabel = String(idx + 1).padStart(2, '0');
 
                           return (
                             <div
@@ -582,41 +609,44 @@ export default function App() {
                                   y: e.clientY,
                                 })
                               }
-                              className="glass tilt rv p-6 flex flex-col justify-between cursor-pointer"
+                              className="glass tilt rv p-6 flex flex-col justify-between cursor-pointer relative overflow-hidden"
                               style={
                                 isDominant
                                   ? {
                                       borderColor: `color-mix(in srgb, ${cssVar} 60%, transparent)`,
-                                      boxShadow: `0 0 0 2px color-mix(in srgb, ${cssVar} 25%, transparent)`,
+                                      boxShadow: `0 0 0 2px color-mix(in srgb, ${cssVar} 22%, transparent)`,
                                     }
                                   : undefined
                               }
                             >
+                              {/* Subtle top edge color sheen */}
+                              <div
+                                aria-hidden="true"
+                                className="absolute inset-x-0 top-0 h-[2px] opacity-85"
+                                style={{
+                                  background: `linear-gradient(90deg, ${cssVar}, transparent 85%)`,
+                                }}
+                              />
+
                               <div>
-                                <div className="flex items-center justify-between gap-2 mb-4">
+                                <div className="flex items-center justify-between gap-2 mb-5">
                                   <span
-                                    className="w-11 h-11 rounded-xl mono font-bold text-lg flex items-center justify-center border"
+                                    className="w-10 h-10 rounded-xl flex items-center justify-center border"
                                     style={{
-                                      backgroundColor: `color-mix(in srgb, ${cssVar} 16%, transparent)`,
+                                      backgroundColor: `color-mix(in srgb, ${cssVar} 14%, transparent)`,
                                       color: cssVar,
-                                      borderColor: `color-mix(in srgb, ${cssVar} 38%, transparent)`,
+                                      borderColor: `color-mix(in srgb, ${cssVar} 34%, transparent)`,
                                     }}
                                   >
-                                    {arq.letter}
+                                    <IconComp className="w-5 h-5" aria-hidden="true" />
                                   </span>
 
-                                  {isDominant && (
-                                    <span
-                                      className="mono text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border"
-                                      style={{
-                                        backgroundColor: `color-mix(in srgb, ${cssVar} 14%, transparent)`,
-                                        color: cssVar,
-                                        borderColor: `color-mix(in srgb, ${cssVar} 32%, transparent)`,
-                                      }}
-                                    >
-                                      Seu Perfil
-                                    </span>
-                                  )}
+                                  <span
+                                    className="mono text-[11px] font-medium tabular-nums"
+                                    style={{ color: isDominant ? cssVar : 'var(--muted)' }}
+                                  >
+                                    {isDominant ? `${indexLabel} · Seu perfil` : indexLabel}
+                                  </span>
                                 </div>
 
                                 <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-1">
@@ -628,92 +658,116 @@ export default function App() {
                                 >
                                   {arq.subtitle}
                                 </p>
-                                <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-light mb-4">
+                                <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-normal mb-5">
                                   {arq.description}
                                 </p>
                               </div>
 
                               <div className="pt-4 border-t border-[var(--line)]">
-                                <span className="block mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-2">
-                                  Alta afinidade com:
+                                <span className="block mono text-[11px] font-medium text-[var(--muted)] mb-1.5">
+                                  Alta afinidade
                                 </span>
-                                <div className="flex flex-wrap gap-1.5">
-                                  {arq.careersMatch.map((career) => (
-                                    <span
-                                      key={career}
-                                      className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/70 dark:bg-white/[0.06] border border-[var(--line)] text-[var(--fg)]"
-                                    >
-                                      {career}
-                                    </span>
-                                  ))}
-                                </div>
+                                <p className="text-xs font-medium text-[var(--fg)] leading-relaxed">
+                                  {arq.careersMatch.join(' · ')}
+                                </p>
                               </div>
                             </div>
                           );
                         })}
                       </div>
 
-                      {/* 3 Pilares de Proposta de Valor */}
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 rv">
-                        <div className="glass p-6">
-                          <div
-                            className="w-10 h-10 rounded-xl flex items-center justify-center mb-3.5 border"
-                            style={{
-                              backgroundColor: 'rgba(var(--pc), 0.12)',
-                              color: 'var(--a1)',
-                              borderColor: 'rgba(var(--pc), 0.28)',
-                            }}
-                          >
-                            <Layers className="w-5 h-5" aria-hidden="true" />
-                          </div>
-                          <h3 className="font-semibold text-[var(--fg)] text-base mb-1.5">
-                            Aproveite sua Experiência
-                          </h3>
-                          <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-light">
-                            Convertemos habilidades de finanças, atendimento, vendas, saúde, direito ou design em diferenciais reais para vagas tech.
+                      {/* Visual Explanatory Note about the Behavioral Profile Methodology Engine */}
+                      <aside
+                        aria-label="Nota metodológica do Mapa Tech"
+                        className="glass rv p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-start gap-4"
+                        style={{
+                          borderColor: 'rgba(var(--pc), 0.3)',
+                          background:
+                            'linear-gradient(135deg, rgba(var(--pc), 0.07), var(--card))',
+                        }}
+                      >
+                        <div
+                          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
+                          style={{
+                            backgroundColor: 'rgba(var(--pc), 0.13)',
+                            color: 'var(--a1)',
+                            borderColor: 'rgba(var(--pc), 0.28)',
+                          }}
+                        >
+                          <BrainCircuit className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <div className="space-y-1">
+                          <p className="mono text-[11px] font-medium text-[var(--a1)]">
+                            Base metodológica · Motor do Mapa Tech
+                          </p>
+                          <p className="text-xs sm:text-sm text-[var(--fg)] leading-relaxed">
+                            O motor do <strong>Mapa Tech</strong> utiliza a metodologia consolidada de{' '}
+                            <strong>análise de perfil comportamental</strong> — traduzida em linguagem prática nos perfis{' '}
+                            <strong>Executor, Conector, Consistente e Analítico</strong> — para cruzar sua forma natural de agir, resolver problemas e colaborar com a sua experiência anterior, guiando sua escolha de carreira em tecnologia com clareza.
                           </p>
                         </div>
+                      </aside>
 
-                        <div className="glass p-6">
-                          <div
-                            className="w-10 h-10 rounded-xl flex items-center justify-center mb-3.5 border"
-                            style={{
-                              backgroundColor: 'color-mix(in srgb, var(--S) 14%, transparent)',
-                              color: 'var(--S)',
-                              borderColor: 'color-mix(in srgb, var(--S) 30%, transparent)',
-                            }}
-                          >
-                            <Compass className="w-5 h-5" aria-hidden="true" />
+                      {/* Unified Editorial 3-Pillar Strip (Avoids Card-Sprawl) */}
+                      <div className="glass rv overflow-hidden">
+                        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--line)]">
+                          <div className="p-6 sm:p-7">
+                            <div className="flex items-center justify-between mb-3">
+                              <span className="mono text-xs font-semibold text-[var(--a1)] tabular-nums">
+                                01.
+                              </span>
+                              <Layers className="w-4 h-4 text-[var(--a1)]" aria-hidden="true" />
+                            </div>
+                            <h3 className="font-semibold text-[var(--fg)] text-base mb-2">
+                              Aproveite sua experiência
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-normal">
+                              Convertemos habilidades de finanças, atendimento, vendas, saúde, direito ou design em diferenciais concretos para vagas tech.
+                            </p>
                           </div>
-                          <h3 className="font-semibold text-[var(--fg)] text-base mb-1.5">
-                            Portas de Entrada Claras
-                          </h3>
-                          <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-light">
-                            Compare áreas com e sem código obrigatório (UX/UI, Dados/BI, QA, Produto, Frontend, Backend, Cloud e Segurança).
-                          </p>
-                        </div>
 
-                        <div className="glass p-6">
-                          <div
-                            className="w-10 h-10 rounded-xl flex items-center justify-center mb-3.5 border"
-                            style={{
-                              backgroundColor: 'color-mix(in srgb, var(--I) 14%, transparent)',
-                              color: 'var(--I)',
-                              borderColor: 'color-mix(in srgb, var(--I) 30%, transparent)',
-                            }}
-                          >
-                            <FolderGit2 className="w-5 h-5" aria-hidden="true" />
+                          <div className="p-6 sm:p-7">
+                            <div className="flex items-center justify-between mb-3">
+                              <span
+                                className="mono text-xs font-semibold tabular-nums"
+                                style={{ color: 'var(--S)' }}
+                              >
+                                02.
+                              </span>
+                              <Map className="w-4 h-4" style={{ color: 'var(--S)' }} aria-hidden="true" />
+                            </div>
+                            <h3 className="font-semibold text-[var(--fg)] text-base mb-2">
+                              Portas de entrada claras
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-normal">
+                              Compare áreas com e sem código obrigatório: UX/UI, Dados/BI, QA, Produto, Frontend, Backend, Cloud e Segurança.
+                            </p>
                           </div>
-                          <h3 className="font-semibold text-[var(--fg)] text-base mb-1.5">
-                            Plano 30 Dias + Roadmap
-                          </h3>
-                          <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-light">
-                            Receba seu 1º projeto de portfólio e trilha interativa conectada ao roadmap.sh para estudar com foco.
-                          </p>
+
+                          <div className="p-6 sm:p-7">
+                            <div className="flex items-center justify-between mb-3">
+                              <span
+                                className="mono text-xs font-semibold tabular-nums"
+                                style={{ color: 'var(--I)' }}
+                              >
+                                03.
+                              </span>
+                              <FolderGit2 className="w-4 h-4" style={{ color: 'var(--I)' }} aria-hidden="true" />
+                            </div>
+                            <h3 className="font-semibold text-[var(--fg)] text-base mb-2">
+                              Plano 30 dias + trilha prática
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed font-normal">
+                              Receba seu 1º projeto de portfólio e trilha interativa conectada ao roadmap.sh para estudar com direção.
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </section>
+
+                  {/* COMPARATIVO DE SOFT SKILLS NO SQUAD ÁGIL (RADAR) */}
+                  <SquadSoftSkillsRadar dominantProfile={currentResult?.dominant ?? null} />
                 </div>
               )}
             </>
@@ -764,17 +818,19 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
-              style={{ background: 'linear-gradient(135deg, var(--a1), var(--a2))' }}
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0 shadow-sm"
+              style={{
+                background: 'linear-gradient(135deg, var(--a1), var(--a1-deep))',
+              }}
             >
-              <Compass className="w-4 h-4" aria-hidden="true" />
+              <Route className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
               <p className="font-semibold text-xs sm:text-sm text-[var(--fg)]">
-                DISC Tech 2.0 · Inteligência Comportamental &amp; Transição para TI
+                Mapa Tech
               </p>
               <p className="text-xs text-[var(--muted)]">
-                Metodologia DISC adaptada para iniciantes e profissionais em migração de carreira.
+                Motor baseado na metodologia de análise de perfil comportamental (Executor, Conector, Consistente e Analítico).
               </p>
             </div>
           </div>
@@ -785,7 +841,7 @@ export default function App() {
               onClick={() => navigateToTab('test')}
               className="hover:text-[var(--a1)] font-medium transition cursor-pointer"
             >
-              Avaliação DISC
+              Avaliação de Perfil
             </button>
             <span aria-hidden="true">·</span>
             <button

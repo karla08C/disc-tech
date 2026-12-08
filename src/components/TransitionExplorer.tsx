@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Sparkles,
+  Route,
   ChevronDown,
   ChevronUp,
   CheckCircle2,
@@ -96,7 +96,7 @@ export const TransitionExplorer: React.FC<TransitionExplorerProps> = ({
         const discScore = Math.max(45, Math.min(96, Math.round(100 - totalDiff * 0.42)));
         score = Math.round(discScore * 0.6 + 22);
         if (dominantLetter && (area.primaryDisc === dominantLetter || area.secondaryDisc === dominantLetter)) {
-          reasons.push(`Alinhada ao seu perfil ${dominantLetter}`);
+          reasons.push(`Alinhada ao seu perfil ${PROFILES[dominantLetter].title}`);
         }
       }
 
@@ -156,7 +156,7 @@ export const TransitionExplorer: React.FC<TransitionExplorerProps> = ({
   const handleCopyAreaPlan = async (area: EntryTechArea & { matchScore: number }) => {
     const greeting = userName?.trim()
       ? `Plano de Transição para ${userName.trim()}`
-      : 'Meu Plano de Transição DISC Tech 2.0';
+      : 'Meu Plano de Transição Mapa Tech';
     const text = [
       `${greeting} — ${area.title}`,
       `Compatibilidade estimada: ${area.matchScore}% | Faixa inicial: ${area.salaryEntryRange}`,
@@ -229,18 +229,18 @@ export const TransitionExplorer: React.FC<TransitionExplorerProps> = ({
           >
             <div>
               <span className="block mono text-[10px] uppercase tracking-wider font-bold text-white/85">
-                Perfil DISC Ativo no Cálculo
+                Perfil Comportamental Ativo
               </span>
               <span className="text-xs sm:text-sm font-bold">
                 {userName ? `${userName} · ` : ''}
-                {dominantLetter} · {PROFILES[dominantLetter].title}
+                {PROFILES[dominantLetter].title}
               </span>
             </div>
             <button
               type="button"
               onClick={onStartBeginnerQuiz}
-              title="Refazer avaliação DISC"
-              aria-label="Refazer avaliação DISC"
+              title="Refazer avaliação de perfil"
+              aria-label="Refazer avaliação de perfil"
               className="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
@@ -252,8 +252,8 @@ export const TransitionExplorer: React.FC<TransitionExplorerProps> = ({
             onClick={onStartBeginnerQuiz}
             className="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-[var(--a1)] hover:border-[var(--a1)] transition cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Quer recomendações ainda mais precisas? Fazer Teste DISC</span>
+            <Route className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Quer recomendações ainda mais precisas? Fazer Avaliação de Perfil</span>
           </button>
         )}
       </div>
@@ -501,7 +501,7 @@ export const TransitionExplorer: React.FC<TransitionExplorerProps> = ({
               Carreiras Tech Recomendadas {userName?.trim() ? `para ${userName.trim()}` : 'para Você'}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted)]">
-              Portas de entrada ordenadas pela sua bagagem anterior{userPct ? ', seu perfil DISC' : ''} e suas preferências acima · Faixas iniciais referenciais CLT Brasil.
+              Portas de entrada ordenadas pela sua bagagem anterior{userPct ? ', seu perfil comportamental' : ''} e suas preferências acima · Faixas iniciais referenciais CLT Brasil.
             </p>
           </div>
         </div>
@@ -716,10 +716,10 @@ export const TransitionExplorer: React.FC<TransitionExplorerProps> = ({
 
                           <div>
                             <div className="text-xs font-semibold text-[var(--fg)] mb-1">
-                              Perfil DISC típico na área
+                              Perfil comportamental típico na área
                             </div>
                             <div className="text-xs mono tabular-nums text-[var(--muted)]">
-                              D:{Math.round(area.weights.D * 100)}% · I:{Math.round(area.weights.I * 100)}% · S:{Math.round(area.weights.S * 100)}% · C:{Math.round(area.weights.C * 100)}%
+                              Exec:{Math.round(area.weights.D * 100)}% · Cone:{Math.round(area.weights.I * 100)}% · Cons:{Math.round(area.weights.S * 100)}% · Anal:{Math.round(area.weights.C * 100)}%
                             </div>
                           </div>
                         </div>

@@ -61,34 +61,42 @@ app.post('/api/ai/coach', async (req, res) => {
       });
     }
 
+    const profileLabelMap: Record<string, string> = {
+      D: 'Executor',
+      I: 'Conector',
+      S: 'Consistente',
+      C: 'Analítico',
+    };
+    const dominantLabel = profileLabelMap[dominant] || dominant;
+
     let prompt = '';
     if (requestType === 'interview') {
       prompt = `Você é um mentor de carreira e recrutador experiente em vagas de entrada (Estágio, Trainee e Júnior) e transição de carreira para o mercado de tecnologia brasileiro.
-A pessoa candidata se chama "${name || 'Candidato(a)'}" e fez a avaliação comportamental DISC Tech:
-- Dominância (D): ${pct.D}%
-- Influência (I): ${pct.I}%
-- Estabilidade (S): ${pct.S}%
-- Conformidade (C): ${pct.C}%
-- Perfil Dominante: ${dominant}
+A pessoa candidata se chama "${name || 'Candidato(a)'}" e fez a avaliação comportamental do Mapa Tech:
+- Executor: ${pct.D}%
+- Conector: ${pct.I}%
+- Consistente: ${pct.S}%
+- Analítico: ${pct.C}%
+- Perfil Dominante: ${dominantLabel}
 - Área ou Vaga Alvo: ${targetRole || 'Primeira Vaga em TI (Estágio / Júnior)'}
 
 Gere um treino prático para a primeira entrevista em tecnologia com:
-1. Três perguntas reais muito comuns em entrevistas para iniciantes e pessoas em transição de carreira, adaptadas ao perfil DISC dessa pessoa.
+1. Três perguntas reais muito comuns em entrevistas para iniciantes e pessoas em transição de carreira, adaptadas ao perfil comportamental dessa pessoa.
 2. O que quem entrevista realmente busca avaliar em cada resposta (sem exigir experiência prévia em TI).
-3. Como estruturar uma resposta clara e sincera aproveitando experiências anteriores, projetos de estudo e pontos fortes do perfil ${dominant}.
+3. Como estruturar uma resposta clara e sincera aproveitando experiências anteriores, projetos de estudo e pontos fortes do perfil ${dominantLabel}.
 Use linguagem direta, acolhedora e prática em Português do Brasil, sem jargões corporativos desnecessários e sem emojis.`;
     } else {
       prompt = `Você é um mentor de carreira especializado em ajudar iniciantes e profissionais em transição a conquistar a primeira vaga em tecnologia no Brasil.
-A pessoa se chama "${name || 'Profissional em Transição'}" e obteve o seguinte resultado no DISC Tech:
-- Dominância (D): ${pct.D}% (Execução, iniciativa, foco em resultado)
-- Influência (I): ${pct.I}% (Comunicação, empatia, articulação)
-- Estabilidade (S): ${pct.S}% (Consistência, organização, trabalho em equipe)
-- Conformidade (C): ${pct.C}% (Análise, atenção a detalhes, qualidade)
-- Perfil Dominante: ${dominant}
+A pessoa se chama "${name || 'Profissional em Transição'}" e obteve o seguinte resultado no Mapa Tech:
+- Executor: ${pct.D}% (Ação, iniciativa, foco em resultado)
+- Conector: ${pct.I}% (Comunicação, empatia, articulação)
+- Consistente: ${pct.S}% (Ritmo, organização, trabalho em equipe)
+- Analítico: ${pct.C}% (Lógica, atenção a detalhes, qualidade)
+- Perfil Dominante: ${dominantLabel}
 - Área ou Vaga Alvo: ${targetRole || 'Primeira Vaga em TI (Estágio / Júnior)'}
 
 Crie um Plano Prático de 90 Dias para entrada em TI contendo:
-1. Como usar seu perfil ${dominant} a favor dos estudos e da transição (vantagens naturais e 1 ou 2 cuidados simples no início).
+1. Como usar seu perfil ${dominantLabel} a favor dos estudos e da transição (vantagens naturais e 1 ou 2 cuidados simples no início).
 2. Roteiro 30-60-90 Dias (Dias 1-30: base + 1º projeto; Dias 31-60: portfólio + currículo e LinkedIn; Dias 61-90: candidaturas direcionadas + entrevistas).
 3. Dica prática de consistência para conciliar estudos com rotina atual.
 
@@ -131,16 +139,17 @@ function generateStructuredPlan(
   requestType?: string
 ) {
   const profileNames: Record<string, string> = {
-    D: 'Executor / Direcionador (Dominância)',
-    I: 'Comunicador / Catalisador (Influência)',
-    S: 'Estável / Sustentador (Estabilidade)',
-    C: 'Analítico / Estruturador (Conformidade)'
+    D: 'Executor',
+    I: 'Conector',
+    S: 'Consistente',
+    C: 'Analítico'
   };
+  const label = profileNames[dominant] || dominant;
 
   if (requestType === 'interview') {
     return `### Treino de Entrevista (1ª Vaga / Transição) — ${name}
-**Perfil:** ${profileNames[dominant] || dominant}  
-**Distribuição:** D: ${pct.D}% | I: ${pct.I}% | S: ${pct.S}% | C: ${pct.C}%  
+**Perfil:** ${label}  
+**Distribuição:** Executor: ${pct.D}% | Conector: ${pct.I}% | Consistente: ${pct.S}% | Analítico: ${pct.C}%  
 **Área / Vaga Alvo:** ${targetRole}
 
 #### Pergunta 1 — Por que migrar para tecnologia agora?
@@ -159,12 +168,12 @@ function generateStructuredPlan(
   }
 
   return `### Plano de Estudos e Entrada em TI (90 Dias) — ${name}
-**Perfil:** ${profileNames[dominant] || dominant}  
-**Distribuição:** D: ${pct.D}% | I: ${pct.I}% | S: ${pct.S}% | C: ${pct.C}%  
+**Perfil:** ${label}  
+**Distribuição:** Executor: ${pct.D}% | Conector: ${pct.I}% | Consistente: ${pct.S}% | Analítico: ${pct.C}%  
 **Área / Vaga Alvo:** ${targetRole}
 
 #### Como usar seu perfil a favor da transição
-- Aproveite sua força natural do perfil ${dominant} para manter ritmo constante nos estudos e apresentar seus projetos com clareza.
+- Aproveite sua força natural do perfil ${label} para manter ritmo constante nos estudos e apresentar seus projetos com clareza.
 - Evite tentar aprender várias áreas ao mesmo tempo; foque em 1 trilha principal por 60 dias.
 
 #### Roteiro Prático 30-60-90 Dias
@@ -205,7 +214,7 @@ async function setupServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 DISC Tech rodando com sucesso em http://localhost:${PORT}`);
+    console.log(`Mapa Tech rodando com sucesso em http://localhost:${PORT}`);
   });
 }
 

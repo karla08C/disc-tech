@@ -2,17 +2,17 @@ import { useEffect } from 'react';
 import { DiscLetter } from '../types/disc';
 
 export const DISC_PALETTE_LIGHT: Record<DiscLetter, string> = {
-  D: '#f0414a',
-  I: '#e8a500',
-  S: '#12b886',
-  C: '#2f80ed',
+  D: '#dc2626',
+  I: '#d97706',
+  S: '#059669',
+  C: '#2563eb',
 };
 
 export const DISC_PALETTE_DARK: Record<DiscLetter, string> = {
-  D: '#ff5a5f',
-  I: '#ffc233',
-  S: '#2ee59d',
-  C: '#4da3ff',
+  D: '#f87171',
+  I: '#fbbf24',
+  S: '#34d399',
+  C: '#60a5fa',
 };
 
 export function getDiscColor(letter: DiscLetter, theme: 'light' | 'dark' = 'light'): string {
@@ -22,7 +22,7 @@ export function getDiscColor(letter: DiscLetter, theme: 'light' | 'dark' = 'ligh
 /**
  * Triggers a celebratory particle burst on the #fx canvas.
  */
-export function burst(color: string = '#6d4aff', origin?: { x?: number; y?: number }) {
+export function burst(color: string = '#3b49df', origin?: { x?: number; y?: number }) {
   if (typeof window === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   window.dispatchEvent(

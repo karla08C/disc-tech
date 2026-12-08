@@ -13,9 +13,20 @@ import {
   Image as ImageIcon,
   CheckCircle2,
   Loader2,
-  FileText
+  FileText,
+  Zap,
+  Users,
+  ShieldCheck,
+  Search
 } from 'lucide-react';
 import { DiscLetter, DiscPercentages } from '../types/disc';
+
+const PROFILE_ICON_MAP: Record<DiscLetter, React.FC<{ className?: string }>> = {
+  D: Zap,
+  I: Users,
+  S: ShieldCheck,
+  C: Search,
+};
 import { PROFILES, DUAL_PROFILES } from '../data/discData';
 import { ENTRY_TECH_AREAS } from '../data/transitionData';
 import { buildShareUrl, generateSocialPostText, SharedProfileData } from '../utils/shareUtils';
@@ -121,9 +132,9 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   // Copy concise plain-text summary
   const handleCopyPlainSummary = async () => {
     try {
-      const text = `Meu resultado no DISC Tech 2.0 (Iniciantes & Transição para TI):
-Perfil Dominante: ${dominant} — ${profile.title}${dual ? ` (${dual.code})` : ''}
-Distribuição: D:${pct.D}% | I:${pct.I}% | S:${pct.S}% | C:${pct.C}%${
+      const text = `Meu resultado no Mapa Tech:
+Perfil Dominante: ${profile.title}${dual ? ` (${dual.subtitle})` : ''}
+Distribuição: Executor:${pct.D}% | Conector:${pct.I}% | Consistente:${pct.S}% | Analítico:${pct.C}%${
         resolvedTopArea ? `\nPorta de entrada recomendada: ${resolvedTopArea.title} (${resolvedTopArea.matchScore}% aderência)` : ''
       }
 Link do relatório: ${shareUrl}`;
@@ -163,7 +174,10 @@ Link do relatório: ${shareUrl}`;
       });
 
       const safeName = (name || 'dev').trim().replace(/[^a-zA-Z0-9_-]/g, '-');
-      const filename = `disc-tech-card-${dominant}-${safeName}.png`;
+      const safeProfile = profile.title
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      const filename = `mapa-tech-card-${safeProfile}-${safeName}.png`;
 
       const link = document.createElement('a');
       link.download = filename;
@@ -289,7 +303,7 @@ Link do relatório: ${shareUrl}`;
                 id="social-share-modal-title"
                 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2"
               >
-                <span>Compartilhar Perfil DISC Tech</span>
+                <span>Compartilhar Perfil Mapa Tech</span>
                 <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                   · Card Social & Link Único
                 </span>
@@ -342,11 +356,11 @@ Link do relatório: ${shareUrl}`;
                 <div className="flex items-center justify-between border-b border-slate-800/80 pb-3 relative z-10">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center font-mono font-bold text-xs text-indigo-300">
-                      DT
+                      MT
                     </div>
                     <div>
                       <div className="text-[11px] font-bold text-white tracking-wider uppercase font-mono">
-                        DISC TECH • RELATÓRIO COMPORTAMENTAL
+                        MAPA TECH • PERFIL COMPORTAMENTAL
                       </div>
                       <div className="text-[9px] text-slate-400">
                         Iniciantes & Transição de Carreira em TI
@@ -356,7 +370,7 @@ Link do relatório: ${shareUrl}`;
 
                   <div className="flex items-center gap-2 text-[10px] font-mono">
                     <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Perfil {dual ? dual.code : dominant}
+                      {dual ? dual.subtitle : profile.title}
                     </span>
                   </div>
                 </div>
@@ -370,14 +384,19 @@ Link do relatório: ${shareUrl}`;
                         Profissional: <strong className="text-slate-200">{name || 'Tech Member'}</strong>
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span
-                          className="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-bold text-sm"
-                          style={{ backgroundColor: `${profile.color}25`, color: profile.color }}
-                        >
-                          {dominant}
-                        </span>
+                        {(() => {
+                          const DomIcon = PROFILE_ICON_MAP[dominant];
+                          return (
+                            <span
+                              className="w-7 h-7 rounded-lg flex items-center justify-center"
+                              style={{ backgroundColor: `${profile.color}25`, color: profile.color }}
+                            >
+                              <DomIcon className="w-4 h-4" />
+                            </span>
+                          );
+                        })()}
                         <h3 className="text-base font-bold text-white leading-tight">
-                          {profile.title}
+                          Perfil {profile.title}
                         </h3>
                       </div>
                       <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
@@ -385,7 +404,7 @@ Link do relatório: ${shareUrl}`;
                       </p>
                     </div>
 
-                    {/* DISC Percentage Bars */}
+                    {/* Profile Percentage Bars */}
                     <div className="grid grid-cols-2 gap-2 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80">
                       {(['D', 'I', 'S', 'C'] as DiscLetter[]).map((letter) => {
                         const p = PROFILES[letter];
@@ -394,7 +413,7 @@ Link do relatório: ${shareUrl}`;
                           <div key={letter} className="space-y-1">
                             <div className="flex justify-between items-center text-[10px] font-mono">
                               <span className="font-bold" style={{ color: p.color }}>
-                                {letter} • {p.title.split(' ')[0]}
+                                {p.title}
                               </span>
                               <span className="text-white font-bold">{val}%</span>
                             </div>
@@ -464,7 +483,7 @@ Link do relatório: ${shareUrl}`;
                         ))}
                       </svg>
                       <div className="absolute bottom-0 inset-x-0 text-center text-[9px] font-mono text-slate-400">
-                        Radar DISC
+                        Radar Comportamental
                       </div>
                     </div>
 
@@ -483,8 +502,8 @@ Link do relatório: ${shareUrl}`;
 
                 {/* Card Footer */}
                 <div className="flex items-center justify-between border-t border-slate-800/80 pt-2 relative z-10 text-[9px] font-mono text-slate-400">
-                  <span>Mapeado no DISC Tech 2.0</span>
-                  <span className="text-slate-300">disc-tech.app • Iniciantes & Transição em TI</span>
+                  <span>Mapeado no Mapa Tech</span>
+                  <span className="text-slate-300">mapa-tech.app • Análise Comportamental para TI</span>
                 </div>
               </div>
             </div>

@@ -79,10 +79,10 @@ export const AiCoachModal: React.FC<AiCoachModalProps> = ({
     mode: 'pdi' | 'interview'
   ) => {
     const profileTitles: Record<DiscLetter, string> = {
-      D: 'Executor / Direcionador (Dominância)',
-      I: 'Comunicador / Catalisador (Influência)',
-      S: 'Estável / Sustentador (Estabilidade)',
-      C: 'Analítico / Estruturador (Conformidade)',
+      D: 'Executor',
+      I: 'Conector',
+      S: 'Consistente',
+      C: 'Analítico',
     };
 
     const blindSpots: Record<DiscLetter, string> = {
@@ -98,7 +98,7 @@ export const AiCoachModal: React.FC<AiCoachModalProps> = ({
     if (mode === 'interview') {
       return `### Treino de Entrevista (1ª Vaga / Transição) — ${userLabel}
 Objetivo: ${roleName}
-Perfil base: ${profileTitles[dom]} (D: ${scores.D}% | I: ${scores.I}% | S: ${scores.S}% | C: ${scores.C}%)
+Perfil base: ${profileTitles[dom]} (Executor: ${scores.D}% | Conector: ${scores.I}% | Consistente: ${scores.S}% | Analítico: ${scores.C}%)
 
 #### Pergunta 1 — Por que migrar para tecnologia agora?
 "O que te motivou a escolher esta área e como sua experiência anterior ajuda neste novo desafio?"
@@ -117,10 +117,10 @@ Perfil base: ${profileTitles[dom]} (D: ${scores.D}% | I: ${scores.I}% | S: ${sco
 
     return `### Plano de Estudos e Entrada em TI (90 Dias) — ${userLabel}
 Área / Objetivo: ${roleName}
-Perfil base: ${profileTitles[dom]} (D: ${scores.D}% | I: ${scores.I}% | S: ${scores.S}% | C: ${scores.C}%)
+Perfil base: ${profileTitles[dom]} (Executor: ${scores.D}% | Conector: ${scores.I}% | Consistente: ${scores.S}% | Analítico: ${scores.C}%)
 
-#### 1. Como usar seu perfil ${dom} a favor da transição
-- Sua vantagem natural: aproveitar seu estilo ${dom} para manter constância nos estudos e destacar conquistas de experiências anteriores.
+#### 1. Como usar seu perfil ${profileTitles[dom]} a favor da transição
+- Sua vantagem natural: aproveitar seu estilo ${profileTitles[dom]} para manter constância nos estudos e destacar conquistas de experiências anteriores.
 - Cuidado principal no início: evitar ${blindSpots[dom]}.
 
 #### 2. Plano Prático 30-60-90 Dias
@@ -305,26 +305,39 @@ Perfil base: ${profileTitles[dom]} (D: ${scores.D}% | I: ${scores.I}% | S: ${sco
               <span className="tabular-nums">
                 Perfil base analisado:{' '}
                 <strong className="text-slate-900 dark:text-white">
-                  Perfil Dominante {activeDominant}
+                  {activeDominant === 'D'
+                    ? 'Executor'
+                    : activeDominant === 'I'
+                      ? 'Conector'
+                      : activeDominant === 'S'
+                        ? 'Consistente'
+                        : 'Analítico'}
                 </strong>{' '}
-                (D:{pct.D}% I:{pct.I}% S:{pct.S}% C:{pct.C}%)
+                (Exec:{pct.D}% · Cone:{pct.I}% · Cons:{pct.S}% · Anal:{pct.C}%)
               </span>
             </div>
-            <div className="flex items-center gap-1 font-mono text-[11px]" role="group" aria-label="Selecionar perfil dominante base">
+            <div className="flex flex-wrap items-center gap-1 text-[11px]" role="group" aria-label="Selecionar perfil dominante base">
               <span className="text-slate-500">Mudar perfil:</span>
-              {(['D', 'I', 'S', 'C'] as DiscLetter[]).map((ltr) => (
+              {(
+                [
+                  { id: 'D', label: 'Executor' },
+                  { id: 'I', label: 'Conector' },
+                  { id: 'S', label: 'Consistente' },
+                  { id: 'C', label: 'Analítico' },
+                ] as { id: DiscLetter; label: string }[]
+              ).map((item) => (
                 <button
-                  key={ltr}
+                  key={item.id}
                   type="button"
-                  aria-pressed={activeDominant === ltr}
-                  onClick={() => setActiveDominant(ltr)}
-                  className={`px-1.5 py-0.5 rounded border transition cursor-pointer ${
-                    activeDominant === ltr
+                  aria-pressed={activeDominant === item.id}
+                  onClick={() => setActiveDominant(item.id)}
+                  className={`px-2 py-0.5 rounded border transition cursor-pointer ${
+                    activeDominant === item.id
                       ? 'bg-indigo-600 text-white border-indigo-600 font-bold'
                       : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
-                  {ltr}
+                  {item.label}
                 </button>
               ))}
             </div>
@@ -398,7 +411,7 @@ Perfil base: ${profileTitles[dom]} (D: ${scores.D}% | I: ${scores.I}% | S: ${sco
 
         {/* Footer */}
         <div className="p-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
-          <span>DISC Tech 2.0 · Apoio para Iniciantes e Transição em TI</span>
+          <span>Mapa Tech · Apoio para Iniciantes e Transição em TI</span>
           <button
             type="button"
             onClick={onClose}

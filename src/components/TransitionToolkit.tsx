@@ -90,7 +90,7 @@ export const TransitionToolkit: React.FC<TransitionToolkitProps> = ({
 
     return (
       `${person}${bgSummary}, com foco em ${activeArea.title}.\n\n` +
-      `Trago como diferenciais ${skillHighlight} e um perfil comportamental ${profile.title} (${dominant}), marcado por ${DISC_PITCH_STRENGTH[dominant]}.\n\n` +
+      `Trago como diferenciais ${skillHighlight} e um perfil comportamental ${profile.title}, marcado por ${DISC_PITCH_STRENGTH[dominant]}.\n\n` +
       `Atualmente sigo trilha prática com foco em ${activeArea.freeTools.slice(0, 3).join(', ')} e estou desenvolvendo projetos de portfólio voltados a problemas reais de negócio. Busco minha primeira oportunidade como ${activeArea.entryRoles[0] || 'profissional Júnior/Estágio'} para gerar valor desde o primeiro dia.`
     );
   }, [activeArea, name, selectedBg, profile.title, dominant]);
@@ -155,7 +155,7 @@ export const TransitionToolkit: React.FC<TransitionToolkitProps> = ({
               Como Adaptar seu Currículo e LinkedIn na Transição
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
-              Modelo personalizado combinando seu perfil <strong className="font-semibold text-slate-900 dark:text-white">{profile.title} ({dominant})</strong>, sua bagagem anterior e a área escolhida. Edite livremente e copie para o seu perfil.
+              Modelo personalizado combinando seu perfil <strong className="font-semibold text-slate-900 dark:text-white">{profile.title}</strong>, sua bagagem anterior e a área escolhida. Edite livremente e copie para o seu perfil.
             </p>
           </div>
 

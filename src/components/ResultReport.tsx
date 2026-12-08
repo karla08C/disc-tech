@@ -28,9 +28,20 @@ import {
   ExternalLink,
   Route,
   ArrowUpRight,
-  Clock
+  Clock,
+  Zap,
+  Users,
+  ShieldCheck,
+  Search
 } from 'lucide-react';
 import { RoadmapSection } from './RoadmapSection';
+
+const PROFILE_ICON_MAP: Record<DiscLetter, React.FC<{ className?: string }>> = {
+  D: Zap,
+  I: Users,
+  S: ShieldCheck,
+  C: Search,
+};
 
 interface ResultReportProps {
   name: string;
@@ -117,7 +128,10 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-zA-Z0-9_-]+/g, '-')
         .replace(/^-+|-+$/g, '') || 'resultado';
-    return `DISC-Tech-${dominant}-${safeName}`;
+    const safeProfile = profile.title
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    return `Mapa-Tech-${safeProfile}-${safeName}`;
   };
 
   useEffect(() => {
@@ -227,7 +241,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
       </div>
 
       {/* Printable Report Container */}
-      <article aria-label="Relatório comportamental DISC Tech" className="space-y-8 relative">
+      <article aria-label="Relatório comportamental Mapa Tech" className="space-y-8 relative">
         {/* Print-Only Clean Executive Header */}
         <div className="print-only mb-6 pb-4 border-b border-slate-300">
           <div className="flex items-center justify-between">
@@ -236,7 +250,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                 Relatório de Análise de Perfil Comportamental
               </div>
               <h1 className="text-2xl font-bold text-slate-900 mt-0.5">
-                DISC Tech 2.0 · {profile.title} ({dominant})
+                Mapa Tech · Perfil {profile.title}
               </h1>
               <p className="text-xs text-slate-600 mt-0.5">
                 Mapeamento comportamental para iniciantes e transição de carreira em tecnologia
@@ -250,7 +264,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                 Data de Emissão: <strong>{new Date().toLocaleDateString('pt-BR')}</strong>
               </div>
               <div className="font-mono text-[11px] text-slate-600">
-                Score: D:{pct.D}% | I:{pct.I}% | S:{pct.S}% | C:{pct.C}%
+                Exec:{pct.D}% | Cone:{pct.I}% | Cons:{pct.S}% | Anal:{pct.C}%
               </div>
             </div>
           </div>
@@ -262,14 +276,14 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="mono font-semibold" style={{ color: `var(--${dominant})` }}>
-                  Perfil Dominante {dominant}
+                  Perfil Dominante · {profile.title}
                 </span>
 
                 {dual && (
                   <>
                     <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
                     <span className="font-mono font-medium text-slate-600 dark:text-slate-300">
-                      Combinação {dual.code} ({dual.subtitle})
+                      Combinação {dual.subtitle}
                     </span>
                   </>
                 )}
@@ -296,34 +310,45 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               </p>
             </div>
 
-            {/* Dominant Letter Badge */}
-            <button
-              type="button"
-              onClick={(e) => {
-                const resolved =
-                  getComputedStyle(document.documentElement)
-                    .getPropertyValue(`--${dominant}`)
-                    .trim() || profile.color;
-                burst(resolved, { x: e.clientX, y: e.clientY });
-              }}
-              title="Clique para celebrar seu perfil dominante"
-              className="tilt shrink-0 flex flex-col items-center justify-center p-5 rounded-2xl bg-white/60 dark:bg-white/[0.04] border border-[var(--line)] cursor-pointer"
-            >
-              <div
-                className="w-20 h-20 rounded-xl flex items-center justify-center mono font-semibold text-5xl border"
-                style={{
-                  backgroundColor: `color-mix(in srgb, var(--${dominant}) 14%, transparent)`,
-                  color: `var(--${dominant})`,
-                  borderColor: `color-mix(in srgb, var(--${dominant}) 38%, transparent)`,
-                }}
-              >
-                {dominant}
-              </div>
-              <div className="text-xs mono text-[var(--muted)] mt-2.5 tabular-nums">
-                Score Principal:{' '}
-                <strong className="font-semibold text-[var(--fg)]">{pct[dominant]}%</strong>
-              </div>
-            </button>
+            {/* Dominant Profile Badge */}
+            {(() => {
+              const DominantIcon = PROFILE_ICON_MAP[dominant];
+              return (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    const resolved =
+                      getComputedStyle(document.documentElement)
+                        .getPropertyValue(`--${dominant}`)
+                        .trim() || profile.color;
+                    burst(resolved, { x: e.clientX, y: e.clientY });
+                  }}
+                  title="Clique para celebrar seu perfil dominante"
+                  className="tilt shrink-0 flex flex-col items-center justify-center p-5 rounded-2xl bg-white/60 dark:bg-white/[0.04] border border-[var(--line)] cursor-pointer min-w-[148px]"
+                >
+                  <div
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center border"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, var(--${dominant}) 14%, transparent)`,
+                      color: `var(--${dominant})`,
+                      borderColor: `color-mix(in srgb, var(--${dominant}) 38%, transparent)`,
+                    }}
+                  >
+                    <DominantIcon className="w-8 h-8" />
+                  </div>
+                  <div
+                    className="text-xs font-semibold mt-2.5"
+                    style={{ color: `var(--${dominant})` }}
+                  >
+                    {profile.title}
+                  </div>
+                  <div className="text-xs mono text-[var(--muted)] mt-0.5 tabular-nums">
+                    Score:{' '}
+                    <strong className="font-semibold text-[var(--fg)]">{pct[dominant]}%</strong>
+                  </div>
+                </button>
+              );
+            })()}
           </div>
 
           {/* Dual Blend Sub-Card */}
@@ -331,7 +356,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <div className="mt-7 pt-5 border-t border-slate-200/80 dark:border-slate-800/80 bg-indigo-50/40 dark:bg-indigo-950/20 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8 p-6 sm:px-8 sm:py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <div className="text-xs font-mono text-indigo-700 dark:text-indigo-300 font-medium">
-                  Combinação Secundária · Traço {secondary} ({secondaryProfile.title})
+                  Combinação Secundária · Apoio {secondaryProfile.title}
                 </div>
                 <div className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-0.5">
                   {dual.title}
@@ -354,11 +379,11 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <div className="w-full flex items-center justify-between gap-2 mb-1.5">
               <h3 className="text-sm font-semibold text-[var(--fg)] flex items-center gap-2">
                 <Activity className="w-4 h-4 text-[var(--a1)]" />
-                Gráfico de Radar DISC
+                Radar Comportamental
               </h3>
             </div>
             <p className="w-full text-xs text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
-              Equilíbrio visual das suas quatro energias comportamentais no ambiente de trabalho.
+              Equilíbrio visual dos seus quatro perfis comportamentais no ambiente de trabalho.
             </p>
 
             <RadarChart pct={pct} size={340} />
@@ -369,10 +394,10 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                Distribuição dos Fatores DISC
+                Distribuição dos Perfis
               </h3>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
-                D:{pct.D}% · I:{pct.I}% · S:{pct.S}% · C:{pct.C}%
+                Exec:{pct.D}% · Cone:{pct.I}% · Cons:{pct.S}% · Anal:{pct.C}%
               </span>
             </div>
 
@@ -380,6 +405,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               const p = PROFILES[letter];
               const score = pct[letter];
               const isDom = letter === dominant;
+              const FactorIcon = PROFILE_ICON_MAP[letter];
 
               return (
                 <div
@@ -396,13 +422,13 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                   <div className="flex items-center justify-between text-xs mb-2">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
-                        className="w-6 h-6 rounded-md flex items-center justify-center mono font-semibold text-xs"
+                        className="w-6 h-6 rounded-md flex items-center justify-center"
                         style={{
                           backgroundColor: `color-mix(in srgb, var(--${letter}) 16%, transparent)`,
                           color: `var(--${letter})`,
                         }}
                       >
-                        {letter}
+                        <FactorIcon className="w-3.5 h-3.5" />
                       </span>
                       <span className="font-semibold text-[var(--fg)]">{p.title}</span>
                       {isDom && (
@@ -448,16 +474,16 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                 Portas de Entrada Recomendadas para Você
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed max-w-2xl">
-                Cruzamos a distribuição das suas energias (
+                Cruzamos a distribuição do seu perfil (
                 <span className="font-mono text-slate-900 dark:text-white font-semibold">
-                  D:{pct.D}% · I:{pct.I}% · S:{pct.S}% · C:{pct.C}%
+                  Executor:{pct.D}% · Conector:{pct.I}% · Consistente:{pct.S}% · Analítico:{pct.C}%
                 </span>
                 ) com sua experiência anterior para destacar as 3 áreas de entrada em TI com menor atrito e maior chance de sucesso.
               </p>
             </div>
 
             <span className="text-xs font-mono text-indigo-700 dark:text-indigo-300 shrink-0 font-semibold self-start lg:self-center">
-              Top 3 para perfil {dominant}{secondary}
+              Top 3 para {profile.title} + {secondaryProfile.title}
             </span>
           </div>
 
@@ -615,7 +641,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                     <div className="flex md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
                       <div className="text-right">
                         <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Aderência ao DISC
+                          Aderência ao Perfil
                         </div>
                         <div className="text-xl font-semibold font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
                           {entry.matchScore}%
@@ -782,7 +808,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               </p>
             </div>
             <span className="text-xs font-mono text-indigo-700 dark:text-indigo-300 font-medium">
-              Perfil {dominant} · Síntese Prática
+              Perfil {profile.title} · Síntese Prática
             </span>
           </div>
 
@@ -868,6 +894,19 @@ export const ResultReport: React.FC<ResultReportProps> = ({
           topAreas={top3EntryAreas}
         />
 
+        {/* Nota Metodológica */}
+        <aside
+          aria-label="Nota metodológica do Mapa Tech"
+          className="print-card glass rv p-5 flex items-start gap-3.5"
+          style={{ borderColor: 'rgba(var(--pc), 0.3)' }}
+        >
+          <BrainCircuit className="w-5 h-5 text-[var(--a1)] shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="text-xs text-[var(--muted)] leading-relaxed">
+            <strong className="font-semibold text-[var(--fg)]">Nota Metodológica do Mapa Tech:</strong>{' '}
+            O motor deste relatório utiliza a metodologia consolidada de análise de perfil comportamental — traduzida nos perfis <strong>Executor, Conector, Consistente e Analítico</strong> — para orientar sua entrada e evolução de carreira em tecnologia.
+          </p>
+        </aside>
+
         {/* 7. Share Banner */}
         <div className="glass rv p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 no-print" style={{ borderColor: 'rgba(var(--pc), 0.32)' }}>
           <div className="space-y-1.5 text-center sm:text-left">
@@ -878,7 +917,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               Gere seu Card Social, Resumo em Texto ou Link Único
             </h3>
             <p className="text-xs text-[var(--muted)] max-w-xl leading-relaxed">
-              Destaque seu estilo dominante ({dominant} — {profile.title}), sua distribuição comportamental DISC e sua área de entrada recomendada no LinkedIn, X ou WhatsApp.
+              Destaque seu perfil dominante ({profile.title}), sua distribuição comportamental e sua área de entrada recomendada no LinkedIn, X ou WhatsApp.
             </p>
           </div>
           <button
@@ -893,16 +932,16 @@ export const ResultReport: React.FC<ResultReportProps> = ({
 
         {/* Footer Signature */}
         <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 no-print">
-          <span>DISC Tech 2.0 · Análise de Perfil para TI</span>
+          <span>Mapa Tech · Análise de Perfil Comportamental para TI</span>
           <span className="text-slate-500 dark:text-slate-400 text-xs">
-            Metodologia DISC adaptada para iniciantes e transição de carreira em tecnologia
+            Metodologia de análise comportamental aplicada a iniciantes e transição de carreira em tecnologia
           </span>
         </div>
 
         {/* Print-Only Executive Footer */}
         <div className="print-only pt-4 mt-6 border-t border-slate-300 text-[10px] text-slate-500 flex items-center justify-between">
           <div>Relatório pessoal para descoberta de área, estudos iniciais e transição de carreira para TI.</div>
-          <div>DISC Tech 2.0 · Relatório Oficial de Avaliação</div>
+          <div>Mapa Tech · Relatório de Perfil Comportamental</div>
         </div>
       </article>
 
